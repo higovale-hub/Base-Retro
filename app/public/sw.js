@@ -3,17 +3,17 @@
 // Cacheia o shell da aplicação, ilustrações e bases JSON para uso no celular.
 // ============================================================================
 
-const CACHE_NAME = 'base-retro-v3';
+const CACHE_NAME = 'base-retro-v4';
 
 const APP_SHELL = [
   '/',
   '/index.html',
   '/detonado.html',
-  '/styles.css',
-  '/book.css',
-  '/data-client.js',
-  '/app.js',
-  '/book.js',
+  '/styles.css?v=4',
+  '/book.css?v=4',
+  '/data-client.js?v=4',
+  '/app.js?v=4',
+  '/book.js?v=4',
   '/manifest.webmanifest',
   '/favicon.svg',
   '/icon-192.png',
@@ -45,8 +45,14 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  // Network-first para HTML e JSON de dados; fallback para cache se offline
-  if (req.mode === 'navigate' || url.pathname.endsWith('.json') || url.pathname.endsWith('.html')) {
+  // Network-first para HTML, CSS, JS e JSON para sempre exibir atualizações imediatamente (com fallback offline)
+  if (
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('.json') ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js')
+  ) {
     event.respondWith(
       fetch(req)
         .then((res) => {
