@@ -99,7 +99,7 @@
           </div>
         </label>
 
-        <label class="system-wrap" for="systemSelect">
+        <label class="system-wrap desktop-system-wrap" for="systemSelect">
           <span class="field-tag">SISTEMA / PLATAFORMA</span>
           <select id="systemSelect" class="retro-select">
             <option value="">Todos os Sistemas (SNES &amp; SFC)</option>
@@ -108,7 +108,7 @@
       </div>
 
       <!-- BOTÕES DE TIPO DE CONTEÚDO -->
-      <div class="filter-section">
+      <div class="filter-section content-filter-section">
         <div class="section-heading">
           <span class="field-tag">TIPO DE CONTEÚDO</span>
           <span class="section-hint">Escolha o acervo que deseja consultar</span>
@@ -118,25 +118,43 @@
         </div>
       </div>
 
-      <!-- BOTÕES DE CATEGORIAS (TIPOS DE JOGO) -->
-      <div class="filter-section">
-        <div class="section-heading">
-          <span class="field-tag">CATEGORIAS DE JOGO (GÊNEROS)</span>
-          <button id="toggleCategoriesBtn" class="btn-link" type="button">Recolher / Expandir</button>
-        </div>
-        <div class="category-buttons" id="categoryButtons" role="group" aria-label="Filtrar por categoria de jogo">
-          <!-- Preenchido via JS -->
-        </div>
+      <!-- CONTROLE DE GAVETA DE FILTROS NO MOBILE -->
+      <div class="mobile-filters-bar">
+        <button
+          id="toggleMobileFiltersBtn"
+          type="button"
+          class="btn-mobile-filters"
+          aria-expanded="false"
+          aria-controls="advancedFiltersPanel"
+        >
+          <span class="mobile-filters-label">⚙ Filtros: Gêneros e Índice A–Z</span>
+          <span id="mobileFiltersBadge" class="mobile-filters-badge hidden">0</span>
+          <span class="mobile-filters-chevron" aria-hidden="true">▾</span>
+        </button>
       </div>
 
-      <!-- ÍNDICE ALFABÉTICO POR INICIAL (0-9, A-Z) -->
-      <div class="filter-section alphabet-section">
-        <div class="section-heading">
-          <span class="field-tag">FILTRAR PELA INICIAL (ORDEM ALFABÉTICA A–Z)</span>
-          <span class="section-hint" id="activeInitialHint">Mostrando todas as iniciais</span>
+      <!-- PAINEL DE FILTROS AVANÇADOS (RECOLHÍVEL NO MOBILE, ABERTO NO DESKTOP) -->
+      <div id="advancedFiltersPanel" class="advanced-filters-panel">
+        <!-- BOTÕES DE CATEGORIAS (TIPOS DE JOGO) -->
+        <div class="filter-section">
+          <div class="section-heading">
+            <span class="field-tag">CATEGORIAS DE JOGO (GÊNEROS)</span>
+            <button id="toggleCategoriesBtn" class="btn-link" type="button">Recolher / Expandir</button>
+          </div>
+          <div class="category-buttons" id="categoryButtons" role="group" aria-label="Filtrar por categoria de jogo">
+            <!-- Preenchido via JS -->
+          </div>
         </div>
-        <div class="alphabet-bar" id="alphabetBar" role="group" aria-label="Filtrar jogos pela letra inicial">
-          <!-- Preenchido via JS -->
+
+        <!-- ÍNDICE ALFABÉTICO POR INICIAL (0-9, A-Z) -->
+        <div class="filter-section alphabet-section">
+          <div class="section-heading">
+            <span class="field-tag">FILTRAR PELA INICIAL (ORDEM ALFABÉTICA A–Z)</span>
+            <span class="section-hint" id="activeInitialHint">Mostrando todas as iniciais</span>
+          </div>
+          <div class="alphabet-bar" id="alphabetBar" role="group" aria-label="Filtrar jogos pela letra inicial">
+            <!-- Preenchido via JS -->
+          </div>
         </div>
       </div>
     </section>
@@ -163,7 +181,7 @@
   <div id="gameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet card-vintage">
       <div class="modal-top">
-        <div>
+        <div class="modal-top-info">
           <div class="modal-badges" id="modalBadges"></div>
           <h2 id="modalTitle">Carregando...</h2>
           <p class="modal-alt" id="modalAlt"></p>
@@ -171,11 +189,13 @@
         <button id="closeModalBtn" class="btn-retro btn-close" type="button" aria-label="Fechar ficha">✕ Fechar</button>
       </div>
 
-      <div class="modal-meta-grid" id="modalMeta"></div>
-      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-scroll-body">
+        <div class="modal-meta-grid" id="modalMeta"></div>
+        <p class="modal-desc" id="modalDesc"></p>
 
-      <div class="modal-tabs" id="modalTabs" role="tablist"></div>
-      <div class="modal-tab-body" id="modalTabBody"></div>
+        <div class="modal-tabs" id="modalTabs" role="tablist"></div>
+        <div class="modal-tab-body" id="modalTabBody"></div>
+      </div>
     </div>
   </div>
 

@@ -990,39 +990,246 @@ body {
   text-align: center;
 }
 
-/* Responsividade para telas menores */
+/* Animação suave de virada de folha no modo página única mobile */
+@keyframes mobilePageTurnNext {
+  from {
+    opacity: 0.35;
+    transform: translateX(26px) rotateY(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+  }
+}
+
+@keyframes mobilePageTurnPrev {
+  from {
+    opacity: 0.35;
+    transform: translateX(-26px) rotateY(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+  }
+}
+
+.mobile-turn-next {
+  animation: mobilePageTurnNext 0.24s ease-out;
+}
+
+.mobile-turn-prev {
+  animation: mobilePageTurnPrev 0.24s ease-out;
+}
+
+/* ============================================================================
+   MODO APLICATIVO MOBILE / E-READER PÁGINA ÚNICA (<= 860px)
+   1 folha limpa por vez, barra inferior fixa de navegação e zero sobreposição
+   ============================================================================ */
 @media (max-width: 860px) {
-  .book-shell {
+  html,
+  body {
     height: auto;
-    min-height: 600px;
+    min-height: 100%;
   }
 
-  .book-cover-frame {
-    padding: 8px;
+  .reader-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: max(8px, env(safe-area-inset-top)) 12px 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
   }
 
-  .book-paper-stack,
-  .book-spine-crease {
+  .reader-bar-left {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .reader-console-badge {
     display: none;
   }
 
-  .page-slot {
-    position: relative;
+  .reader-bar-left .reader-btn {
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .reader-title {
+    font-size: 0.96rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .reader-bar-right {
     width: 100%;
-    min-height: 520px;
-    border: 1px solid var(--paper-line);
-    box-shadow: none;
   }
 
-  .page-left {
-    margin-bottom: 10px;
+  .reader-select {
+    width: 100%;
+    max-width: none;
+    height: 40px;
+    font-size: 15px;
+    padding: 6px 10px;
   }
 
-  .flip-sheet {
+  /* Barra inferior fixa estilo e-reader com botões confortáveis para o polegar */
+  .reader-nav-group {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+    background: var(--bar-bg);
+    border-top: 2px solid var(--bar-border);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.16);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .reader-nav-group .reader-btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .reader-page-counter {
+    min-width: 82px;
+    font-size: 0.76rem;
+    padding: 0 4px;
+  }
+
+  .desk-surface {
+    justify-content: flex-start;
+    padding: 10px 8px calc(82px + env(safe-area-inset-bottom));
+    min-height: auto;
+  }
+
+  .reader-status {
+    width: 100%;
+    padding: 20px 16px;
+    font-size: 0.96rem;
+    text-align: center;
+  }
+
+  .book-shell {
+    width: 100%;
+    height: auto;
+    min-height: calc(100dvh - 196px);
+  }
+
+  .book-cover-frame {
+    padding: 6px;
+    border-radius: 6px;
+    box-shadow: 0 8px 22px rgba(18, 14, 8, 0.24);
+  }
+
+  .book-paper-stack,
+  .book-spine-crease,
+  .page-right,
+  .flip-sheet,
+  .corner-trigger,
+  .desk-hint {
     display: none !important;
   }
 
-  .corner-trigger {
-    width: 64px;
+  .book-stage {
+    height: auto;
+    perspective: 1200px;
+    background: transparent;
+  }
+
+  .page-slot.page-left {
+    position: relative;
+    width: 100%;
+    min-height: calc(100dvh - 210px);
+    height: auto;
+    border: 1px solid var(--paper-line);
+    border-radius: 4px;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .leaf {
+    height: auto;
+    min-height: calc(100dvh - 210px);
+    padding: 16px 16px 20px;
+  }
+
+  .leaf-body {
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .leaf-cover {
+    margin: 6px;
+    min-height: calc(100dvh - 224px);
+    height: auto;
+    padding: 20px 16px;
+    gap: 14px;
+  }
+
+  .cover-title {
+    font-size: 1.45rem;
+  }
+
+  .cover-art-frame {
+    max-height: 220px;
+  }
+
+  .cover-art-frame img {
+    max-height: 204px;
+  }
+
+  .ex-libris {
+    padding: 18px 14px;
+    gap: 14px;
+    height: auto;
+    min-height: calc(100dvh - 210px);
+  }
+
+  .ex-libris-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toc-item-btn {
+    min-height: 44px;
+    padding: 10px;
+    font-size: 0.92rem;
+    align-items: center;
+  }
+
+  .chapter-title {
+    font-size: 1.08rem;
+  }
+
+  .book-para,
+  .book-step {
+    font-size: 0.96rem;
+    line-height: 1.62;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .book-callout {
+    font-size: 0.88rem;
+    line-height: 1.52;
+  }
+
+  .appendix-code {
+    font-size: 0.8rem;
   }
 }

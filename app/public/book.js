@@ -35,10 +35,17 @@ const bookState = {
   consoleId: 'snes',
   game: null,
   pages: [],       // Array de objetos { html, label, chapterIndex }
-  spreadIndex: 0,  // Cada spread exibe pages[spreadIndex * 2] (esq) e pages[spreadIndex * 2 + 1] (dir)
+  spreadIndex: 0,  // Desktop: cada spread exibe pages[spreadIndex * 2] (esq) e pages[spreadIndex * 2 + 1] (dir)
+  pageIndex: 0,    // Mobile (<= 860px): exibe 1 página nítida por vez
   chapterToSpread: new Map(),
+  chapterToPage: new Map(),
   isFlipping: false,
+  lastSingleMode: false,
 };
+
+function isSinglePageMode() {
+  return window.matchMedia('(max-width: 860px)').matches;
+}
 
 const dom = {
   backToCatalogLink: document.getElementById('backToCatalogLink'),
@@ -560,15 +567,18 @@ function buildBookPages(game, consoleId) {
     });
   }
 
-  // Mapeia cada capítulo para o índice de spread correspondente
+  // Mapeia cada capítulo para o índice de spread (desktop) e página exata (mobile)
   const chapterToSpread = new Map();
+  const chapterToPage = new Map();
   chapterToSpread.set(0, 0);
+  chapterToPage.set(0, pages.length > 1 ? 1 : 0); // No mobile, Capa Ilustrada é a pág. 2 (índice 1)
   for (const [capNum, pageNum] of chapterStartPage.entries()) {
     const pageIdx = pageNum - 1;
     chapterToSpread.set(capNum, Math.floor(pageIdx / 2));
+    chapterToPage.set(capNum, pageIdx);
   }
 
-  return { pages, tocEntries, chapterToSpread };
+  return { pages, tocEntries, chapterToSpread, chapterToPage };
 }
 
 function buildBackCoverHtml(game, consoleId, consoleName) {
@@ -602,6 +612,34 @@ function getSpreadHtml(spreadIdx) {
 }
 
 function updateControls() {
+  const single = isSinglePageMode();
+
+  if (single) {
+    const maxPage = Math.max(0, bookState.pages.length - 1);
+    const idx = Math.max(0, Math.min(maxPage, bookState.pageIndex));
+    dom.btnPrev.disabled = idx <= 0;
+    dom.btnNext.disabled = idx >= maxPage;
+    dom.cornerPrev.disabled = true;
+    dom.cornerNext.disabled = true;
+
+    if (idx === 0) {
+      dom.pageIndicator.textContent = `Ficha (1/${bookState.pages.length})`;
+    } else if (idx === 1) {
+      dom.pageIndicator.textContent = `Capa (2/${bookState.pages.length})`;
+    } else if (idx === maxPage) {
+      dom.pageIndicator.textContent = `Contracapa`;
+    } else {
+      dom.pageIndicator.textContent = `Pág. ${idx + 1} / ${bookState.pages.length}`;
+    }
+
+    const activeCap = bookState.pages[idx]?.chapterIndex ?? 0;
+    const selectVal = activeCap > 0 && activeCap < 999 ? activeCap : 0;
+    if ([...dom.chapterJump.options].some((o) => Number(o.value) === selectVal)) {
+      dom.chapterJump.value = String(selectVal);
+    }
+    return;
+  }
+
   const maxSpread = totalSpreads() - 1;
   const idx = bookState.spreadIndex;
 
@@ -638,25 +676,57 @@ function updateControls() {
   }
 }
 
+function renderSinglePage(pageIdx, direction = '') {
+  const maxPage = Math.max(0, bookState.pages.length - 1);
+  const safeIdx = Math.max(0, Math.min(maxPage, pageIdx));
+  bookState.pageIndex = safeIdx;
+  bookState.spreadIndex = Math.floor(safeIdx / 2);
+
+  dom.leftPageSlot.innerHTML = bookState.pages[safeIdx]?.html || '';
+  dom.rightPageSlot.innerHTML = '';
+
+  if (direction) {
+    dom.leftPageSlot.classList.remove('mobile-turn-next', 'mobile-turn-prev');
+    void dom.leftPageSlot.offsetWidth;
+    dom.leftPageSlot.classList.add(direction === 'prev' ? 'mobile-turn-prev' : 'mobile-turn-next');
+  }
+
+  updateControls();
+}
+
 function renderStaticSpread(spreadIdx) {
+  if (isSinglePageMode()) {
+    const targetPage = spreadIdx === 0 && bookState.pages.length > 1 ? 1 : spreadIdx * 2;
+    renderSinglePage(targetPage);
+    return;
+  }
   const { left, right } = getSpreadHtml(spreadIdx);
   dom.leftPageSlot.innerHTML = left;
   dom.rightPageSlot.innerHTML = right;
   bookState.spreadIndex = spreadIdx;
+  bookState.pageIndex = spreadIdx * 2;
   updateControls();
 }
 
+function turnToPage(targetPage, direction) {
+  const maxPage = Math.max(0, bookState.pages.length - 1);
+  const safeTarget = Math.max(0, Math.min(maxPage, targetPage));
+  if (safeTarget === bookState.pageIndex) return;
+  const dir = direction || (safeTarget > bookState.pageIndex ? 'next' : 'prev');
+  renderSinglePage(safeTarget, dir);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function turnToSpread(targetSpread, direction) {
+  if (isSinglePageMode()) {
+    const targetPage = targetSpread === 0 && bookState.pages.length > 1 ? 1 : targetSpread * 2;
+    turnToPage(targetPage, direction);
+    return;
+  }
+
   const maxSpread = totalSpreads() - 1;
   const safeTarget = Math.max(0, Math.min(maxSpread, targetSpread));
   if (safeTarget === bookState.spreadIndex || bookState.isFlipping) return;
-
-  // Em telas estreitas (sem lado a lado 3D), troca direta suave
-  if (window.matchMedia('(max-width: 860px)').matches) {
-    renderStaticSpread(safeTarget);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
-  }
 
   const dir = direction || (safeTarget > bookState.spreadIndex ? 'next' : 'prev');
   const current = getSpreadHtml(bookState.spreadIndex);
@@ -717,10 +787,18 @@ function turnToSpread(targetSpread, direction) {
 }
 
 function nextSpread() {
+  if (isSinglePageMode()) {
+    turnToPage(bookState.pageIndex + 1, 'next');
+    return;
+  }
   turnToSpread(bookState.spreadIndex + 1, 'next');
 }
 
 function prevSpread() {
+  if (isSinglePageMode()) {
+    turnToPage(bookState.pageIndex - 1, 'prev');
+    return;
+  }
   turnToSpread(bookState.spreadIndex - 1, 'prev');
 }
 
@@ -744,6 +822,11 @@ function bindBookEvents() {
 
   dom.chapterJump.addEventListener('change', () => {
     const cap = Number(dom.chapterJump.value);
+    if (isSinglePageMode()) {
+      const targetPage = bookState.chapterToPage.get(cap) ?? 0;
+      turnToPage(targetPage);
+      return;
+    }
     const target = bookState.chapterToSpread.get(cap) ?? 0;
     turnToSpread(target);
   });
@@ -753,14 +836,30 @@ function bindBookEvents() {
     const jumpPageBtn = e.target.closest('[data-jump-page]');
     if (jumpPageBtn) {
       const pageNum = Number(jumpPageBtn.dataset.jumpPage);
-      const targetSpread = Math.floor((pageNum - 1) / 2);
-      turnToSpread(targetSpread);
+      if (isSinglePageMode()) {
+        turnToPage(pageNum - 1);
+      } else {
+        const targetSpread = Math.floor((pageNum - 1) / 2);
+        turnToSpread(targetSpread);
+      }
       return;
     }
 
     const jumpSpreadBtn = e.target.closest('[data-jump-spread]');
     if (jumpSpreadBtn) {
       turnToSpread(Number(jumpSpreadBtn.dataset.jumpSpread));
+    }
+  });
+
+  // Adapta automaticamente caso o usuário gire o smartphone entre retrato e paisagem
+  window.addEventListener('resize', () => {
+    const nowSingle = isSinglePageMode();
+    if (nowSingle === bookState.lastSingleMode || !bookState.pages.length) return;
+    bookState.lastSingleMode = nowSingle;
+    if (nowSingle) {
+      renderSinglePage(bookState.pageIndex);
+    } else {
+      renderStaticSpread(Math.floor(bookState.pageIndex / 2));
     }
   });
 
@@ -849,16 +948,25 @@ async function initBook() {
     const built = buildBookPages(game, consoleId);
     bookState.pages = built.pages;
     bookState.chapterToSpread = built.chapterToSpread;
+    bookState.chapterToPage = built.chapterToPage;
+    bookState.lastSingleMode = isSinglePageMode();
 
     populateChapterSelect(built.tocEntries);
     bindBookEvents();
 
-    const startSpread =
-      initialCap > 0 && built.chapterToSpread.has(initialCap)
-        ? built.chapterToSpread.get(initialCap)
-        : 0;
-
-    renderStaticSpread(startSpread);
+    if (isSinglePageMode()) {
+      const startPage =
+        initialCap > 0 && built.chapterToPage.has(initialCap)
+          ? built.chapterToPage.get(initialCap)
+          : built.chapterToPage.get(0) ?? 0;
+      renderSinglePage(startPage);
+    } else {
+      const startSpread =
+        initialCap > 0 && built.chapterToSpread.has(initialCap)
+          ? built.chapterToSpread.get(initialCap)
+          : 0;
+      renderStaticSpread(startSpread);
+    }
 
     dom.loadingBanner.classList.add('hidden');
     dom.bookContainer.classList.remove('hidden');

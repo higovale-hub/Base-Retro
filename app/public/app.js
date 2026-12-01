@@ -70,6 +70,9 @@ const els = {
   contentButtons: document.getElementById('contentButtons'),
   categoryButtons: document.getElementById('categoryButtons'),
   toggleCategoriesBtn: document.getElementById('toggleCategoriesBtn'),
+  toggleMobileFiltersBtn: document.getElementById('toggleMobileFiltersBtn'),
+  mobileFiltersBadge: document.getElementById('mobileFiltersBadge'),
+  advancedFiltersPanel: document.getElementById('advancedFiltersPanel'),
   alphabetBar: document.getElementById('alphabetBar'),
   activeInitialHint: document.getElementById('activeInitialHint'),
   resultsSummary: document.getElementById('resultsSummary'),
@@ -293,7 +296,17 @@ function renderAlphabetBar(contagemIniciais = {}) {
     : 'Mostrando todas as iniciais (0–9 e A–Z)';
 }
 
+function updateMobileFiltersBadge() {
+  if (!els.mobileFiltersBadge) return;
+  let activeCount = 0;
+  if (state.tipo) activeCount++;
+  if (state.inicial) activeCount++;
+  els.mobileFiltersBadge.textContent = String(activeCount);
+  els.mobileFiltersBadge.classList.toggle('hidden', activeCount === 0);
+}
+
 async function loadGames() {
+  updateMobileFiltersBadge();
   const data = await window.RetroDataClient.getGames(state.console, {
     q: state.q,
     inicial: state.inicial,
@@ -699,6 +712,14 @@ function bindEvents() {
   els.toggleCategoriesBtn.addEventListener('click', () => {
     els.categoryButtons.classList.toggle('collapsed');
   });
+
+  if (els.toggleMobileFiltersBtn && els.advancedFiltersPanel) {
+    els.toggleMobileFiltersBtn.addEventListener('click', () => {
+      const isOpen = els.advancedFiltersPanel.classList.toggle('is-open');
+      els.toggleMobileFiltersBtn.setAttribute('aria-expanded', String(isOpen));
+      els.toggleMobileFiltersBtn.classList.toggle('is-open', isOpen);
+    });
+  }
 
   els.alphabetBar.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-inicial]');
