@@ -764,6 +764,32 @@ function bindBookEvents() {
     }
   });
 
+  // Gestos de deslizar (swipe esquerda/direita) para leitura em smartphone
+  let touchStartX = 0;
+  let touchStartY = 0;
+  dom.bookStage.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  dom.bookStage.addEventListener(
+    'touchend',
+    (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextSpread();
+        else prevSpread();
+      }
+    },
+    { passive: true }
+  );
+
   // Navegação pelo teclado (← e →)
   document.addEventListener('keydown', (e) => {
     if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
@@ -792,6 +818,10 @@ async function initBook() {
   bookState.consoleId = consoleId;
   document.body.classList.toggle('theme-ps1', consoleId === 'ps1');
   document.body.classList.toggle('theme-snes', consoleId === 'snes');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', consoleId === 'ps1' ? '#2c3d4f' : '#5b4528');
+  }
   dom.consoleBadge.textContent = consoleId === 'ps1' ? 'PLAYSTATION 1 • PSX' : 'SUPER NINTENDO • 16-BIT';
   dom.backToCatalogLink.href = `/?console=${encodeURIComponent(consoleId)}`;
 
@@ -802,12 +832,8 @@ async function initBook() {
   }
 
   try {
-    const res = await fetch(
-      `/api/jogos/${encodeURIComponent(slug)}?console=${encodeURIComponent(consoleId)}`,
-      { cache: 'no-store' }
-    );
-    if (!res.ok) throw new Error('Jogo não encontrado');
-    const game = await res.json();
+    const game = await window.RetroDataClient.getGame(consoleId, slug);
+    if (!game) throw new Error('Jogo não encontrado');
     const detonados = game.conteudos?.detonados || [];
 
     if (!detonados.length) {

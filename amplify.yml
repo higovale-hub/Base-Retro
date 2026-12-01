@@ -1,0 +1,31 @@
+version: 1
+# Receita de build do AWS Amplify Hosting para o Base-Retro (PWA estático).
+# Gera o bundle de produção (HTML/CSS/JS, JSONs SNES+PS1, ilustrações e PWA) em dist/.
+frontend:
+  phases:
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  customHeaders:
+    - pattern: '/sw.js'
+      headers:
+        - key: 'Cache-Control'
+          value: 'no-cache, no-store, must-revalidate'
+    - pattern: '/manifest.webmanifest'
+      headers:
+        - key: 'Content-Type'
+          value: 'application/manifest+json; charset=utf-8'
+        - key: 'Cache-Control'
+          value: 'public, max-age=3600'
+    - pattern: '/data/*.json'
+      headers:
+        - key: 'Cache-Control'
+          value: 'public, max-age=3600'
+    - pattern: '/assets/**/*'
+      headers:
+        - key: 'Cache-Control'
+          value: 'public, max-age=604800'

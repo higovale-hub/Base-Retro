@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#2c3d4f"/>
+  <rect x="34" y="34" width="444" height="444" rx="72" fill="#3b4f64" stroke="#d8cfc0" stroke-width="10"/>
+  <!-- Cartucho / Controle estilizado retrô -->
+  <rect x="86" y="138" width="340" height="216" rx="44" fill="#ece5d5" stroke="#232c36" stroke-width="12"/>
+  <!-- D-pad esquerdo -->
+  <rect x="136" y="228" width="76" height="24" rx="6" fill="#2c3d4f"/>
+  <rect x="162" y="202" width="24" height="76" rx="6" fill="#2c3d4f"/>
+  <!-- Botões retrô direito (SNES + PS1 baixa saturação) -->
+  <circle cx="332" cy="206" r="18" fill="#5b8a72"/>
+  <circle cx="366" cy="240" r="18" fill="#b45d5d"/>
+  <circle cx="332" cy="274" r="18" fill="#5d78a4"/>
+  <circle cx="298" cy="240" r="18" fill="#c29e57"/>
+  <!-- Detalhe central -->
+  <rect x="228" y="248" width="26" height="10" rx="5" fill="#7c8794"/>
+  <rect x="260" y="248" width="26" height="10" rx="5" fill="#7c8794"/>
+  <!-- Rótulo -->
+  <text x="256" y="424" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#f3ede0" letter-spacing="4">BASE-RETRO</text>
+</svg>

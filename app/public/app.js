@@ -112,6 +112,11 @@ function applyConsoleTheme(consoleId) {
   els.headerSubtitle.textContent = cfg.subtitle;
   els.searchInput.placeholder = cfg.placeholder;
 
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', cfg.id === 'ps1' ? '#2c3d4f' : '#6f6456');
+  }
+
   for (const btn of els.consoleSwitcher.querySelectorAll('[data-console]')) {
     const active = btn.dataset.console === cfg.id;
     btn.classList.toggle('active', active);
@@ -138,8 +143,7 @@ async function loadConsoleData(consoleId) {
     // ignore storage errors
   }
 
-  const res = await fetch(`/api/meta?console=${encodeURIComponent(cfg.id)}`, { cache: 'no-store' });
-  state.meta = await res.json();
+  state.meta = await window.RetroDataClient.getMeta(cfg.id);
 
   if (cfg.id !== 'snes' && state.meta.console !== cfg.id) {
     els.resultsSummary.innerHTML =
@@ -290,18 +294,15 @@ function renderAlphabetBar(contagemIniciais = {}) {
 }
 
 async function loadGames() {
-  const params = new URLSearchParams();
-  params.set('console', state.console);
-  if (state.q.trim()) params.set('q', state.q.trim());
-  if (state.inicial) params.set('inicial', state.inicial);
-  if (state.tipo) params.set('tipo', state.tipo);
-  if (state.conteudo) params.set('conteudo', state.conteudo);
-  if (state.sistema) params.set('sistema', state.sistema);
-  params.set('page', String(state.page));
-  params.set('limit', String(state.limit));
-
-  const res = await fetch(`/api/jogos?${params.toString()}`);
-  const data = await res.json();
+  const data = await window.RetroDataClient.getGames(state.console, {
+    q: state.q,
+    inicial: state.inicial,
+    tipo: state.tipo,
+    conteudo: state.conteudo,
+    sistema: state.sistema,
+    page: state.page,
+    limit: state.limit,
+  });
 
   renderAlphabetBar(data.contagem_iniciais);
 
@@ -453,9 +454,8 @@ function renderPagination(page, totalPages, total) {
 }
 
 async function openGameModal(slug) {
-  const res = await fetch(`/api/jogos/${encodeURIComponent(slug)}?console=${encodeURIComponent(state.console)}`);
-  if (!res.ok) return;
-  const jogo = await res.json();
+  const jogo = await window.RetroDataClient.getGame(state.console, slug);
+  if (!jogo) return;
   state.currentGame = jogo;
   state.activeModalTab = state.conteudo || 'poderes_comandos';
 

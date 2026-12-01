@@ -1,0 +1,18 @@
+{
+  "name": "base-retro",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Base-Retro — Enciclopédia retrô multi-console (SNES & PlayStation 1) com Leitor de Detonado 3D e PWA offline-first",
+  "scripts": {
+    "dev": "node app/server.mjs",
+    "build": "node scripts/build_web.mjs",
+    "preview": "node scripts/preview_dist.mjs",
+    "build:data:snes": "node scripts/build_app_data.mjs",
+    "build:data:ps1": "node scripts/build_app_data_ps1.mjs",
+    "validate:sql": "node scripts/validate_sql.mjs && node scripts/validate_sql_ps1.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
