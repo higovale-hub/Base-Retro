@@ -1,0 +1,31 @@
+-- ============================================================================
+-- JOGO PLAYSTATION 1: Driver 2
+-- ID no Catalogo PS1: 888 | Sistema: PlayStation 1 (Ocidente NA/PAL) | Regioes: NA, PAL
+-- Tipo do Jogo: corrida
+-- Ano: 2000 | Desenvolvedora: Reflections Interactive
+-- Arquivo: sql_ps1/por_jogo/45_driver_2_ps1.sql
+-- Conteudos: 2 poderes/comandos | 2 macetes de tela | 1 detonados | 1 tutoriais
+-- ============================================================================
+
+USE snes_retrogames;
+
+INSERT IGNORE INTO jogos_ps1 (id, slug, titulo, titulo_alternativo, tipo_jogo, sistema, regioes, tipo_lancamento, ano_lancamento, lancamento_jp, lancamento_na, lancamento_pal, desenvolvedora, publicadora, jogadores_max, descricao) VALUES
+    (888, 'driver-2-ps1', 'Driver 2', 'Driver 2: Back on the Streets (2 Discos PS1)', 'corrida', 'PlayStation 1 (Ocidente NA/PAL)', 'NA, PAL', 'Oficial Retail', 2000, NULL, '2000-11-13', '2000-11-17', 'Reflections Interactive', 'Infogrames', 2, 'Sequencia iconica em 2 discos no PS1 que permitiu ao detetive Tanner SAIR DO CARRO e roubar outros veiculos pela primeira vez em 3D, percorrendo Chicago, Havana, Las Vegas e Rio de Janeiro — famoso pelos botoes secretos de carros ocultos!');
+
+-- 1) Poderes e Comandos
+INSERT INTO poderes_comandos_ps1 (jogo_id, categoria_dado_id, personagem_ou_item, nome_poder, subtipo, comando_botoes, condicao_uso, efeito_descricao) VALUES
+    (888, 1, 'Tanner (Direcao Cinematografica + Sair e Trocar de Carro em 3D)', 'Burnout, Freio de Mao, Sair do Carro (△) e Sentar em Cadeiras', 'habilidade', 'Acelerar: ✕ | Freio/Re: □ | Freio de Mao (Drift 180°): △ ou R1 (no carro) | Burnout (arrancada turbo): segurar ○ | Sair/Entrar em qualquer carro: △ parado perto da porta! | Apertar interruptores ocultos: △ perto de botoes/portoes!', 'Novidade revolucionaria em 2000 no PS1', 'Alem de dirigir carros, Tanner consegue subir em onibus, caminhoes, carros de policia e ate sentar em cadeiras escondidas no Rio e em Havana!'),
+    (888, 1, 'Os 4 Carros Secretos das 4 Cidades (Take a Ride)', 'Chicago, Havana, Las Vegas e Rio de Janeiro', 'tecnica_secreta', 'Cada uma das 4 cidades esconde um interruptor secreto (aperte △!) que abre uma garagem com um carro exclusivo ultra-rapido: um Esportivo Classico em Chicago (Wrigley Field), um Mini/Esportivo em Havana (tunel), um Muscle Car tunado em Las Vegas e um Caminhao/Esportivo no Rio!', 'Disponiveis no modo Take a Ride', 'Tambem existem interruptores de CHEATS OFICIAIS escondidos no mapa de Las Vegas (Invencibilidade) e no Rio de Janeiro (Imunidade a Policia)!');
+
+-- 2) Macetes de Tela e Codigos
+INSERT INTO macetes_tela_ps1 (jogo_id, categoria_dado_id, nome_macete, tela_aplicacao, controle_usado, codigo_ou_sequencia, confirmacao_esperada, efeito_descricao) VALUES
+    (888, 2, 'Localizacao dos 4 Carros Secretos (Modo Take a Ride — Aperte △ nos Botoes!)', 'Take a Ride: Chicago, Havana, Las Vegas e Rio de Janeiro', 'Controle 1', '1) CHICAGO: Va ao estadio Wrigley Field (norte), entre pela abertura a pe e aperte △ no botao da bilheteria para abrir a porta do campo -> pegue o carro secreto vermelho dentro do estadio!\n2) HAVANA: Na estrada costeira/subterranea perto do tunel secreto (sul/leste), aperte △ no interruptor dentro da garagem oculta para abrir o portao do Mini Cooper amarelo!\n3) LAS VEGAS: Entre na area de construcao/garagem perto do cassino Tropicana (oeste) e aperte △ no interruptor para abrir a garagem secreta do carro esportivo!\n4) RIO DE JANEIRO: Va as docas/armazens (leste) e procure o caminhao/portao aberto com o carro secreto escondido perto do estadio/morro!', 'Garagem secreta se abre com veiculo exclusivo de alta velocidade!', 'Um dos segredos de exploracao mais memoraveis de toda a geracao PS1!'),
+    (888, 2, 'Desbloquear Cheats Oficiais de Invencibilidade e Imunidade a Policia!', 'Take a Ride em Las Vegas e Rio de Janeiro (Desbloqueia no menu Cheats!)', 'Controle 1', '• INVENCIBILIDADE (Las Vegas): No modo Take a Ride em Las Vegas, procure o bairro residencial ao norte (perto do pequeno parque/terreno fechado com muro baixo), saia do carro e aperte △ no interruptor escondido na parede!\n• IMUNIDADE A POLICIA (Rio de Janeiro): No Rio de Janeiro, va ao posto policial (Police Station) no centro-oeste, entre a pe no patio lateral e aperte △ no botao escondido na parede!', 'Mensagem "Cheat Unlocked!" libera o cheat permanentemente no menu Options -> Cheats!', 'Apos destravar os cheats no Take a Ride, voce pode ativa-los pelo menu Options para passar missoes dificies como "Chase the Gunman"!');
+
+-- 3) Detonados (Walkthroughs)
+INSERT INTO detonados_ps1 (jogo_id, categoria_dado_id, titulo, ordem_secao, parte_ou_mundo, dificuldade, conteudo_passo_a_passo, dicas_chefes_ou_segredos) VALUES
+    (888, 3, 'Detonado da Campanha Undercover: Chicago -> Havana -> Las Vegas -> Rio de Janeiro', 1, '37 Missoes em 2 Discos (Disco 1: Chicago/Havana | Disco 2: Vegas/Rio)', 'dificil', '1. Chicago: domine a troca de carros quando seu veiculo comecar a soltar fumaca preta — sair e pegar um carro novo inteiro zera seu dano!\n2. Havana (Missao "Chase the Gunman"): memorize o trajeto do fugitivo, corte caminho pelas pracas e NUNCA bata de frente em muros.\n3. Las Vegas: use ruas largas para despistar viaturas com curvas em 90° usando o freio de mao.\n4. Rio de Janeiro (Final — Perseguicao a Vasquez): corte pelas ladeiras com cuidado na fisica de suspensao e empurre o carro de Vasquez contra paredes nas curvas fechadas ate zerar a barra dele!', 'Se a policia estiver perseguindo voce a pe, simplesmente corra para fora do campo de visao dela em um beco e entre num carro limpo!');
+
+-- 4) Tutoriais e Mecanicas
+INSERT INTO tutoriais_ps1 (jogo_id, categoria_dado_id, titulo, nivel, topico, conteudo_tutorial, comandos_relacionados) VALUES
+    (888, 4, 'Tutorial de Direcao, Burnout e Troca Rapida de Veiculos', 'iniciante', 'Sobrevivendo nas Ruas de Driver 2', 'Segurar ○ (Burnout) parado faz as rodas patinarem e gera uma arrancada explosiva ideal para missoes com cronometro apertado.\nLembre-se de ativar o "Wheel / Analog" nas opcoes se estiver usando DualShock para ter curvas muito mais suaves em alta velocidade!', '✕ (Acelerar) | □ (Freio/Re) | ○ (Burnout) | R1 (Freio de Mao) | △ (Sair/Entrar/Botao Secreto)');

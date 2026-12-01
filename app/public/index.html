@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquivo Retrô — Biblioteca Super Nintendo &amp; PlayStation 1</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="theme-snes">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="retro-header">
+    <!-- BARRA DE TROCA DE CONSOLE (SNES <-> PLAYSTATION 1) -->
+    <div class="console-bar">
+      <div class="console-bar-inner">
+        <span class="console-bar-label">SELECIONAR CONSOLE:</span>
+        <div class="console-switcher" id="consoleSwitcher" role="tablist" aria-label="Trocar base de console">
+          <button
+            type="button"
+            class="btn-console btn-console-snes active"
+            data-console="snes"
+            role="tab"
+            aria-selected="true"
+          >
+            <span class="console-dots snes-dots" aria-hidden="true">
+              <i class="dot-snes-1"></i><i class="dot-snes-2"></i><i class="dot-snes-3"></i><i class="dot-snes-4"></i>
+            </span>
+            <span>Super Nintendo / SFC</span>
+          </button>
+          <button
+            type="button"
+            class="btn-console btn-console-ps1"
+            data-console="ps1"
+            role="tab"
+            aria-selected="false"
+          >
+            <span class="ps-symbols" aria-hidden="true">
+              <i class="ps-tri">△</i><i class="ps-cir">○</i><i class="ps-cro">✕</i><i class="ps-squ">□</i>
+            </span>
+            <span>PlayStation 1 (PS1)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="vintage-stamp" id="headerStamp">ARQUIVO 16-BIT • EDIÇÃO COLECIONADOR</div>
+        <h1 id="headerTitle">SUPER NINTENDO <span class="amp">&amp;</span> SUPER FAMICOM</h1>
+        <p class="subtitle" id="headerSubtitle">
+          Enciclopédia retrô da biblioteca completa — comandos, poderes, macetes de tela, detonados e tutoriais em ordem alfabética.
+        </p>
+      </div>
+      <div class="stats-panel" id="statsPanel" aria-label="Resumo da biblioteca">
+        <div class="stat-box">
+          <span class="stat-value" id="statTotalJogos">—</span>
+          <span class="stat-label">Jogos</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="statComGuias">—</span>
+          <span class="stat-label">Com Guias</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="statTotalConteudos">—</span>
+          <span class="stat-label">Registros</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="statSemCat">—</span>
+          <span class="stat-label">Tipo NULL</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- PAINEL DE CONTROLES: BUSCA + TIPO DE CONTEÚDO + SISTEMA -->
+    <section class="control-deck card-vintage" aria-label="Busca e filtros principais">
+      <div class="search-row">
+        <label class="search-wrap" for="searchInput">
+          <span class="field-tag">BUSCA POR NOME OU PALAVRA-CHAVE</span>
+          <div class="search-input-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Ex.: Street Fighter, Top Gear, Hadouken, MKU, Konami, Zelda..."
+              autocomplete="off"
+            />
+            <button id="clearSearchBtn" class="btn-mini" type="button" title="Limpar busca">Limpar</button>
+          </div>
+        </label>
+
+        <label class="system-wrap" for="systemSelect">
+          <span class="field-tag">SISTEMA / PLATAFORMA</span>
+          <select id="systemSelect" class="retro-select">
+            <option value="">Todos os Sistemas (SNES &amp; SFC)</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- BOTÕES DE TIPO DE CONTEÚDO -->
+      <div class="filter-section">
+        <div class="section-heading">
+          <span class="field-tag">TIPO DE CONTEÚDO</span>
+          <span class="section-hint">Escolha o acervo que deseja consultar</span>
+        </div>
+        <div class="content-buttons" id="contentButtons" role="group" aria-label="Filtrar por tipo de conteúdo">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <!-- BOTÕES DE CATEGORIAS (TIPOS DE JOGO) -->
+      <div class="filter-section">
+        <div class="section-heading">
+          <span class="field-tag">CATEGORIAS DE JOGO (GÊNEROS)</span>
+          <button id="toggleCategoriesBtn" class="btn-link" type="button">Recolher / Expandir</button>
+        </div>
+        <div class="category-buttons" id="categoryButtons" role="group" aria-label="Filtrar por categoria de jogo">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <!-- ÍNDICE ALFABÉTICO POR INICIAL (0-9, A-Z) -->
+      <div class="filter-section alphabet-section">
+        <div class="section-heading">
+          <span class="field-tag">FILTRAR PELA INICIAL (ORDEM ALFABÉTICA A–Z)</span>
+          <span class="section-hint" id="activeInitialHint">Mostrando todas as iniciais</span>
+        </div>
+        <div class="alphabet-bar" id="alphabetBar" role="group" aria-label="Filtrar jogos pela letra inicial">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE RESULTADOS ATIVOS -->
+    <section class="results-toolbar" aria-live="polite">
+      <div class="results-summary" id="resultsSummary">Carregando acervo...</div>
+      <div class="toolbar-actions">
+        <span class="order-badge">Ordem: A → Z</span>
+        <button id="resetAllBtn" class="btn-retro btn-secondary" type="button">Limpar todos os filtros</button>
+      </div>
+    </section>
+
+    <!-- LISTA DE JOGOS (SEMPRE EM ORDEM ALFABÉTICA) -->
+    <section id="gamesGrid" class="games-grid" aria-label="Lista de jogos em ordem alfabética">
+      <!-- Cards gerados via JS -->
+    </section>
+
+    <!-- PAGINAÇÃO -->
+    <nav class="pagination-bar" id="paginationBar" aria-label="Paginação"></nav>
+  </main>
+
+  <!-- MODAL / FICHA DO MANUAL DO JOGO -->
+  <div id="gameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet card-vintage">
+      <div class="modal-top">
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalTitle">Carregando...</h2>
+          <p class="modal-alt" id="modalAlt"></p>
+        </div>
+        <button id="closeModalBtn" class="btn-retro btn-close" type="button" aria-label="Fechar ficha">✕ Fechar</button>
+      </div>
+
+      <div class="modal-meta-grid" id="modalMeta"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-tabs" id="modalTabs" role="tablist"></div>
+      <div class="modal-tab-body" id="modalTabBody"></div>
+    </div>
+  </div>
+
+  <footer class="retro-footer">
+    <p id="footerText">Arquivo 16-Bit • Base MySQL <code>snes_retrogames</code> • 1.956 jogos SNES &amp; Super Famicom • Lista sempre ordenada de A a Z.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+-- ============================================================================
+-- JOGO PLAYSTATION 1: Persona 2: Eternal Punishment
+-- ID no Catalogo PS1: 2616 | Sistema: PlayStation 1 (Multirregião) | Regioes: JP, NA
+-- Tipo do Jogo: RPG
+-- Ano: 2000 | Desenvolvedora: Atlus
+-- Arquivo: sql_ps1/por_jogo/91_persona_2_eternal_punishment_ps1.sql
+-- Conteudos: 2 poderes/comandos | 2 macetes de tela | 1 detonados | 1 tutoriais
+-- ============================================================================
+
+USE snes_retrogames;
+
+INSERT IGNORE INTO jogos_ps1 (id, slug, titulo, titulo_alternativo, tipo_jogo, sistema, regioes, tipo_lancamento, ano_lancamento, lancamento_jp, lancamento_na, lancamento_pal, desenvolvedora, publicadora, jogadores_max, descricao) VALUES
+    (2616, 'persona-2-eternal-punishment-ps1', 'Persona 2: Eternal Punishment', 'Persona 2: Batsu (JP)', 'RPG', 'PlayStation 1 (Multirregião)', 'JP, NA', 'Oficial Retail', 2000, '2000-06-29', '2000-12-22', NULL, 'Atlus', 'Atlus', 1, 'Capitulo conclusivo da duologia Persona 2 no PS1 protagonizado pela jornalista Maya Amano em Sumaru City, onde boatos espalhados pela Agencia Kuzunoha se tornam realidade, com negociacao de demonios e Fusion Spells devastadores.');
+
+-- 1) Poderes e Comandos
+INSERT INTO poderes_comandos_ps1 (jogo_id, categoria_dado_id, personagem_ou_item, nome_poder, subtipo, comando_botoes, condicao_uso, efeito_descricao) VALUES
+    (2616, 1, 'Fusion Spells (Magias Combinadas de 2 ou 3 Personas!)', 'Blazing Burst, Tower Inferno, Armageddon e Grand Cross', 'combo_tecnica', 'Programe a ordem exata das magias de 2 ou 3 personagens no mesmo turno para fundi-las num FUSION SPELL muito mais forte!\nExemplos: Agi + Garu = Blazing Burst | Magi + Garula + Aqua = combos elementais | Lucifer + Satan = ARMAGEDDON (9.999 de dano instantaneo em todos os inimigos — ate chefes!!)', 'Ordem definida no menu Tactics/Order', 'Usar Fusion Spells tambem e o melhor jeito de gerar "Mutations" (evolucoes de status e novas skills secretas nas suas Personas)!'),
+    (2616, 1, 'Negociacao com Demonios (Cartas de Tarot, Contratos e Rumores)', '4 Emocoes (Alegria, Raiva, Medo, Interesse) + Pactos', 'habilidade', 'Em vez de so lutar, converse com demonios! Encher Alegria (Eager) rende Cartas de Tarot para invocar novas Personas na Velvet Room; encher Alegria + Interesse fecha um CONTRATO (Pact) — demonios com contrato podem dar itens raros, dinheiro e RUMORES SECRETOS de magias (como Atomic Bufula)!', 'Fale com demonios do mesmo nivel ou menor para obter Cartas', 'Sempre obtenha Free Tarot Cards em contratos para criar Personas de Arcanas especiais na Velvet Room!');
+
+-- 2) Macetes de Tela e Codigos
+INSERT INTO macetes_tela_ps1 (jogo_id, categoria_dado_id, nome_macete, tela_aplicacao, controle_usado, codigo_ou_sequencia, confirmacao_esperada, efeito_descricao) VALUES
+    (2616, 2, 'Sistema de Rumores (Kuzunoha Detective Agency) — Melhores Lojas e Armas', 'Agencia Kuzunoha (Espalhar Rumores pagos em Sumaru City)', 'Controle 1', 'Fale com os informantes (Rumormongers) em restaurantes/lojas e pague a Agencia Kuzunoha para transformar boatos em realidade!\nEscolha SEMPRE os boatos que melhoram a qualidade das armas (ex: "Sells Powerful Weapons" ou "Legendary Weapons" na Rosa Candida / Toua Defense) em vez de apenas descontos — armas lendarias compradas via rumor ficam drasticamente mais fortes!', 'Altera literalmente lojas, itens, demonios e masmorras da cidade!', 'Tambem existem Rumor Demons (chefes secretos espalhados por Sumaru via boatos) que rendem itens unicos!'),
+    (2616, 2, 'Subquest Missavel das Personas Ancestrais (Maihime Amano / Ultimate Personas)', 'Desde o Inicio do Jogo -> Kismet Publishing -> Sumaru Castle', 'Controle 1', 'Para obter as Personas Definitivas (incluindo Maihime Amano e as armas ancestrais), NUNCA perca esta corrente:\n1) Doe 10.000 Yen no Santuario Kuroda (Kuroda Shrine) cedo!\n2) Apos recrutar Nate (Nanjo) ou Ellen (Eriko), diga "NAO" para Mizuno na Kismet Publishing!\n3) Espalhe os boatos historicos certos na Agencia Kuzunoha sobre o passado da cidade.\n4) No Castelo Sumaru, converse com as mumias/fantasmas corretos na ordem para desbloquear as Personas Ancestrais!', 'Desbloqueia as Personas definitivas mais fortes do jogo!', 'Pular um unico passo cedo (como a doacao de 10.000 Yen ou a resposta na Kismet) trava permanentemente a recompensa final!');
+
+-- 3) Detonados (Walkthroughs)
+INSERT INTO detonados_ps1 (jogo_id, categoria_dado_id, titulo, ordem_secao, parte_ou_mundo, dificuldade, conteudo_passo_a_passo, dicas_chefes_ou_segredos) VALUES
+    (2616, 3, 'Detonado de Sumaru City: Seven Sisters -> Rota Nate vs Ellen -> Sumaru Castle -> Crawling Chaos', 1, 'Escolha de Rota (Nate ou Ellen) -> Monado Mandala -> Chefe Final', 'dificil', '1. No meio do jogo voce escolhe entre seguir a rota de NATE (Nanjo — foco em poder magico) ou ELLEN (Eriko — foco em suporte/velocidade); ambos trazem dungeons exclusivas.\n2. Troque de Personas frequentemente na Velvet Room conforme seu nivel sobe — Personas antigas estagnam rapido (mas suba ate Rank 8 para extrair Return Items raros!).\n3. Use Fusion Spells e contratos de demonios para aprender magias de buff/cura em grupo (Mediarahan / Samarecarm).\n4. Contra o chefe final (Nyarlathotep / Crawling Chaos), leve Personas com imunidade a status/magia e abuse de Fusion Spells de 3 membros + Mediarahan!', 'Se tiver um Clear Save de Persona 2: Innocent Sin (JP), alguns status e bonus podem ser carregados; na versao americana, aproveite o Cassino Mu Continent para farmar moedas e equipamentos top!');
+
+-- 4) Tutoriais e Mecanicas
+INSERT INTO tutoriais_ps1 (jogo_id, categoria_dado_id, titulo, nivel, topico, conteudo_tutorial, comandos_relacionados) VALUES
+    (2616, 4, 'Tutorial da Velvet Room, Compatibilidade de Arcana e Batalha Automatica', 'intermediario', 'Sistemas de Persona 2', 'Cada personagem tem afinidade diferente com cada Arcana (Best, Good, Normal, Bad) — equipar uma Persona com afinidade "Best" reduz o custo de SP das magias!\nComo o combate roda em turnos continuos, voce pode apertar △/Select para pausar a ordem de acoes a qualquer momento e reajustar curas ou Fusion Spells.', 'Tactics (Definir ordem de Fusion Spells) | Contact (Cartas/Contratos/Rumores) | Velvet Room (Invocar)');

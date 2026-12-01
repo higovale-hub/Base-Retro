@@ -1,0 +1,31 @@
+-- ============================================================================
+-- JOGO PLAYSTATION 1: Oddworld: Abe's Oddysee
+-- ID no Catalogo PS1: 2442 | Sistema: PlayStation 1 (Multirregião) | Regioes: JP, NA, PAL
+-- Tipo do Jogo: plataforma
+-- Ano: 1997 | Desenvolvedora: Oddworld Inhabitants
+-- Arquivo: sql_ps1/por_jogo/86_oddworld_abes_oddysee_ps1.sql
+-- Conteudos: 2 poderes/comandos | 2 macetes de tela | 1 detonados | 1 tutoriais
+-- ============================================================================
+
+USE snes_retrogames;
+
+INSERT IGNORE INTO jogos_ps1 (id, slug, titulo, titulo_alternativo, tipo_jogo, sistema, regioes, tipo_lancamento, ano_lancamento, lancamento_jp, lancamento_na, lancamento_pal, desenvolvedora, publicadora, jogadores_max, descricao) VALUES
+    (2442, 'oddworld-abes-oddysee-ps1', 'Oddworld: Abe''s Oddysee', 'Oddworld: Abe''s Oddysee (GT Interactive PS1)', 'plataforma', 'PlayStation 1 (Multirregião)', 'JP, NA, PAL', 'Oficial Retail', 1997, '1997-12-11', '1997-09-15', '1997-09-15', 'Oddworld Inhabitants', 'GT Interactive', 1, 'Plataforma cinematografica genial e sombria no PS1 estrelada pelo Mudokon Abe fugindo do matadouro RuptureFarms, usando o sistema GameSpeak ("Hello!", "Follow Me!", "Wait!"), possessao espiritual (Chant) de inimigos Sligs e 99 Mudokons para resgatar.');
+
+-- 1) Poderes e Comandos
+INSERT INTO poderes_comandos_ps1 (jogo_id, categoria_dado_id, personagem_ou_item, nome_poder, subtipo, comando_botoes, condicao_uso, efeito_descricao) VALUES
+    (2442, 1, 'Abe (GameSpeak — Comunicacao com Mudokons e Sligs)', 'Hello, Follow Me, Wait, Angry, Whistle e Pum!', 'habilidade', 'Comandos GameSpeak (L1/L2 + botoes frontais):\n• L1 + △ ("Hello!") | L1 + □ ("Follow Me!") | L1 + ○ ("Wait!") | L1 + ✕ (Pum/Fart!)\n• L2 + △ (Assobio alto) | L2 + □ (Assobio baixo) | L2 + ○ (Rir/Chamar) | L2 + ✕ (Grunhido de raiva)\nDiga "Hello!" -> "Follow Me!" para guiar escravos Mudokons ate os portais de passaros (Bird Portals) e salva-los!', 'Obrigatorio para resgatar os 99 Mudokons', 'Ao possuir um guarda Slig, os mesmos botoes de GameSpeak passam a dar ordens em voz de Slig ("Here boy!" para controlar caes Slogs ou "Look out!")!'),
+    (2442, 1, 'Chant (Possessao Espiritual de Sligs e Abertura de Portais)', 'Controlar Inimigos Armados, Abrir Portais e Transformacao Shrykull', 'magia_item', 'Segure L1 + R1 (Chant) para enviar esferas espirituais:\n1) Se houver um Slig na tela (sem Orbs de choque), Abe POSSUI o corpo do Slig podendo atirar com a metralhadora (□) em outros guardas e depois explodir o proprio Slig segurando L1+R1 de novo!\n2) Se houver um circulo de passaros (Bird Portal), o Chant abre o portal para teletransportar Mudokons para a liberdade!', 'Sem limite de uso — apenas exige calma e distancia segura', 'Em areas sagradas (Paramonia/Scrabania), resgatar Mudokons concede o poder SHRYKULL — um raio mistico que destroi TODOS os inimigos e minas da tela!');
+
+-- 2) Macetes de Tela e Codigos
+INSERT INTO macetes_tela_ps1 (jogo_id, categoria_dado_id, nome_macete, tela_aplicacao, controle_usado, codigo_ou_sequencia, confirmacao_esperada, efeito_descricao) VALUES
+    (2442, 2, 'Codigos do Menu Principal (Segurar R1): Selecao de Fases e Todas as Cutscenes (FMVs)!', 'Menu Principal (onde Abe diz "Hello!") — MANTER R1 pressionado!', 'Controle 1', '• SELECAO DE FASES (Level Select): Segure R1 e aperte ↓, →, ←, →, □, ○, □, △, ○, □, →, ←\n• VER TODOS OS FILMES (FMV Gallery): Segure R1 e aperte ↑, ←, →, □, ○, △, □, →, ←, ↑, →', 'Abe solta um som confirmando -> novas opcoes aparecem no menu!', 'Permite revisitar qualquer fase diretamente para salvar os 99 Mudokons ou assistir as animacoes cinematograficas!'),
+    (2442, 2, 'Codigos Durante o Jogo (Segurar R1) e os 2 Finais (Bom vs Ruim)', 'Durante a jogabilidade (segurar R1) / Total de Mudokons Salvos', 'Controle 1', '• Puns Verdes (Green Farts — durante o jogo, segure R1): ↑, ←, →, □, ○, ✕\n• Voz Especial (durante o jogo, segure R1): △, ↑, ○, ←, ✕, ↓, □, →\n• FINAL BOM (Verdadeiro): Salve pelo menos 50 Mudokons (salvar TODOS os 99 libera a Galeria de Filmes!)\n• FINAL RUIM + GRANADAS INFINITAS: Deixe morrer 75 ou mais Mudokons (ou salve menos de 50)!', 'Desbloqueia o final e extras conforme sua compaixao!', 'Se quiser o Final Bom (50+ Mudokons), nao passe direto por portas secretas escondidas no chao escuro de RuptureFarms e Monsaic Lines!');
+
+-- 3) Detonados (Walkthroughs)
+INSERT INTO detonados_ps1 (jogo_id, categoria_dado_id, titulo, ordem_secao, parte_ou_mundo, dificuldade, conteudo_passo_a_passo, dicas_chefes_ou_segredos) VALUES
+    (2442, 3, 'Detonado Completo: RuptureFarms -> Stockyards -> Paramonia -> Scrabania -> Boardroom', 1, 'Fuga -> Templos Sagrados -> Retorno a RuptureFarms (99 Mudokons)', 'dificil', '1. RuptureFarms & Stockyards: aprenda a andar furtivamente (segurar R2 = Sneak) para passar por Sligs dormindo sem acorda-los e arremesse pedras (□) em minas ou sensores.\n2. Paramonia & Scrabania: monte no animal Elum, dê mel a ele quando empacar e resolva os desafios dos templos dos Paramites (nao deixe 2 Paramites se juntarem ou atacam!) e Scrabs (eles duelam entre si se ficarem cara a cara!).\n3. Retorno a RuptureFarms: agora com o poder do Shrykull, entre em TODOS os canos e portas secretas de Zulag 1 a 4 para resgatar os Mudokons restantes.\n4. Na sala final (The Boardroom), use velocidade e Chant para desativar o gas mortal e salvar os ultimos Mudokons antes do tempo zerar!', 'Os pontos de Checkpoints sao generosos: se um Mudokon morrer por acidente, mate Abe rapidamente (ou reinicie da ultima tela) para tentar de novo sem perder o resgate!');
+
+-- 4) Tutoriais e Mecanicas
+INSERT INTO tutoriais_ps1 (jogo_id, categoria_dado_id, titulo, nivel, topico, conteudo_tutorial, comandos_relacionados) VALUES
+    (2442, 4, 'Tutorial de Furtividade (Sneak), Rolamento e Arremesso de Pedras', 'iniciante', 'Sobrevivencia em Oddworld', 'Segurar R2 faz Abe andar na ponta dos pes sem fazer barulho (passa por Sligs dormindo!); segurar R1 faz Abe correr para saltos longos (✕).\nPara desarmar minas piscantes no chao, agache bem perto delas e aperte ✕ exatamente quando a luz ficar VERDE!', 'R2 (Furtivo) | R1 (Correr) | ○ (Rolar) | ✕ (Pular/Acao) | L1+R1 (Chant/Possessao)');

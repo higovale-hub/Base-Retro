@@ -1,0 +1,17 @@
+services:
+  mysql-snes:
+    image: mysql:8.0
+    container_name: snes_retrogames_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: snes_root_password
+      MYSQL_DATABASE: snes_retrogames
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database_snes_completo.sql:/docker-entrypoint-initdb.d/01_database_snes_completo.sql:ro
+      - mysql_snes_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  mysql_snes_data:

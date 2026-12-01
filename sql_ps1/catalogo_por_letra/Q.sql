@@ -1,0 +1,28 @@
+-- ============================================================================
+-- CATALOGO ALFABETICO PLAYSTATION 1 - LETRA: Q
+-- Arquivo: sql_ps1/catalogo_por_letra/Q.sql
+-- Total de jogos nesta letra: 19
+-- ============================================================================
+
+USE snes_retrogames;
+
+INSERT IGNORE INTO jogos_ps1 (id, slug, titulo, titulo_alternativo, tipo_jogo, sistema, regioes, tipo_lancamento, ano_lancamento, lancamento_jp, lancamento_na, lancamento_pal, desenvolvedora, publicadora, jogadores_max, descricao) VALUES
+    (2789, 'q-bert-ps1', 'Q*Bert', NULL, 'ação', 'PlayStation 1 (Ocidente NA/PAL)', 'NA, PAL', 'Oficial Retail', 1999, NULL, '1999-11-12', '1999', 'Artech Studios', 'Hasbro Interactive', 2, 'Lancamento Oficial Retail para PlayStation 1 (Ocidente NA/PAL). Regioes: NA, PAL.'),
+    (2790, 'qix-2000-ps1', 'Qix 2000', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 2000, '2000-10-28', NULL, NULL, 'Success', 'Success', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2791, 'qix-neo-ps1', 'Qix Neo', 'Simple 1500 Series Vol. 80: The Jintori - Volfied 1500 (JP)', 'puzzle', 'PlayStation 1 (Multirregião)', 'JP, NA', 'Oficial Retail', 2001, '2001-12-20', '2003-12-01', NULL, 'Taito Corporation', 'Taito (JP), Mud Duck Productions (NA)', 2, 'Lancamento Oficial Retail para PlayStation 1 (Multirregião). Regioes: JP, NA. Tambem conhecido como: Simple 1500 Series Vol. 80: The Jintori - Volfied 1500 (JP).'),
+    (2792, 'quake-ii-ps1', 'Quake II', NULL, 'tiro', 'PlayStation 1 (Ocidente NA/PAL)', 'NA, PAL', 'Oficial Retail', 1999, NULL, '1999-09-30', '1999-10-08', 'Hammerhead', 'Activision', 2, 'Lancamento Oficial Retail para PlayStation 1 (Ocidente NA/PAL). Regioes: NA, PAL.'),
+    (2793, 'quantum-gate-i-akumu-no-joshou-ps1', 'Quantum Gate I: Akumu no Joshou', NULL, 'ação/aventura', 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 1997, '1997-06-06', NULL, NULL, 'Affect', 'Gaga', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2794, 'queens-road-ps1', 'Queens Road', NULL, 'estratégia', 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 1997, '1997-03-20', NULL, NULL, 'Angel', 'Angel', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2795, 'quest-for-fame-ps1', 'Quest for Fame', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 1997, '1997-07-10', NULL, NULL, 'Virtual Music', 'SCEI', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2796, 'quiz-millionaire-waku-waku-party-ps1', 'Quiz $ Millionaire: Waku Waku Party', NULL, 'quiz', 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 2002, '2002-11-28', NULL, NULL, 'Hothouse Creations', 'Eidos Interactive', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2797, 'quiz-charaokedon-touei-tokusatsu-hero-part-1-ps1', 'Quiz Charaokedon! Touei Tokusatsu Hero Part 1', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 1999, '1999-07-22', NULL, NULL, 'Banpresto', 'Banpresto', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2798, 'quiz-charaokedon-touei-tokusatsu-hero-part-2-ps1', 'Quiz Charaokedon! Touei Tokusatsu Hero Part 2', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 1999, '1999-10-21', NULL, NULL, 'Banpresto', 'Banpresto', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2799, 'quiz-darake-no-jinsei-game-ps1', 'Quiz Darake no Jinsei Game', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 1999, '1999-09-30', NULL, NULL, 'OeRSTED', 'Takara', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2800, 'quiz-darake-no-jinsei-game-dai-2-kai-ps1', 'Quiz Darake no Jinsei Game Dai-2-kai!', NULL, 'quiz', 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 2002, '2002-10-17', NULL, NULL, 'OeRSTED', 'Takara', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2801, 'quiz-de-battle-ps1', 'Quiz de Battle', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 2002, '2002-03-14', NULL, NULL, 'DigiCube', 'DigiCube', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2802, 'quiz-master-blue-ps1', 'Quiz Master Blue', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 2000, '2000-06-29', NULL, NULL, 'Success', 'Success', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2803, 'quiz-master-red-ps1', 'Quiz Master Red', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 2000, '2000-06-29', NULL, NULL, 'Success', 'Success', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2804, 'quiz-master-yellow-ps1', 'Quiz Master Yellow', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 2000, '2000-06-29', NULL, NULL, 'Success', 'Success', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2805, 'quiz-nanairo-dreams-ps1', 'Quiz Nanairo Dreams', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 1997, '1997-06-27', NULL, NULL, 'Capcom', 'Capcom', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.'),
+    (2806, 'quiz-shuu-bundle-ps1', 'Quiz Shuu', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Coletânea / Bundle', 2001, '2001-12-20', NULL, NULL, 'Success', 'Success', 2, 'Lancamento Coletânea / Bundle para PlayStation 1 (Japão). Regioes: JP.'),
+    (2807, 'quo-vadis-iberukatsu-seneki-ps1', 'Quo Vadis: Iberukatsu Seneki', NULL, NULL, 'PlayStation 1 (Japão)', 'JP', 'Oficial Retail', 1997, '1997-04-18', NULL, NULL, 'Glams', 'Glams', 2, 'Lancamento Oficial Retail para PlayStation 1 (Japão). Regioes: JP.');

@@ -1,0 +1,190 @@
+// ============================================================================
+// PLAYSTATION 1 (PS1 / PSX) — LOTE 8: CLASSICOS DE RPG & ACAO (UNIAO GAMERS)
+// Arc the Lad III, Dragon Quest VII (Dragon Warrior VII), Legend of Legaia,
+// Mega Man X6, Tales of Eternia (Tales of Destiny II), Wild Arms 2
+// ============================================================================
+
+export const ps1Lote08UniaoGamers = [
+  {
+    slug: 'arc-the-lad-iii-ps1',
+    titulo: 'Arc the Lad III',
+    titulo_alternativo: 'Arc the Lad 3 (Working Designs / Sony PS1)',
+    tipo_jogo: 'RPG',
+    sistema: 'PlayStation 1',
+    regioes: 'JP, NA',
+    tipo_lancamento: 'Oficial Retail',
+    ano: 1999,
+    lancamento_jp: '1999-10-28',
+    lancamento_na: '2002-04-18',
+    lancamento_pal: null,
+    dev: 'ARC Entertainment',
+    pub: 'Sony Computer Entertainment / Working Designs',
+    jogadores: 1,
+    descricao: 'Capitulo final em 2 discos da trilogia classica de RPG Tatico no PlayStation 1, acompanhando os jovens cacadores Alec e Lutz cumprindo Guild Jobs, cacando Wanted Monsters, sintetizando armas e desvendando a conspiracao da Academy.',
+    poderes: [
+      ['Alec, Lutz, Cheryl, Theo, Velhart & Anri', 'Habilidades Taticas, Cartas de Monstros e Sintese de Equipamentos', 'habilidade', 'Cada personagem sobe niveis aprendendo golpes taticos em grade e magias elementais | Theo usa Cartas de Monstros (capturadas em batalha!) para invocar monstros aliados no tabuleiro | Sintese: combine materiais raros nas lojas para forjar armas superiores as vendidas nas cidades!', 'Sistema de combate por turnos em grade', 'Completar todos os Guild Jobs e capturar cartas raras com Theo facilita drasticamente os chefes do Disco 2!'],
+      ['Hunter Ranks (F-Rank ate SS-Rank) e Wanted Monsters', 'Sistema de Merits, Recompensas e Contratos de Caca', 'tecnica_secreta', 'Cada Guild Job concluido concede Merits e Goz -> acumular Merits sobe seu Hunter Rank (F -> E -> D -> C -> B -> A -> S -> SS), destravando contratos raros, chefes Wanted Monsters e itens unicos!', 'Verifique sempre o quadro da Guilda em cada cidade nova', 'Alguns Guild Jobs expiram se voce avancar demais a historia principal — limpe sempre o quadro antes de mudar de continente!'],
+    ],
+    macetes: [
+      ['Importacao de Save de Arc the Lad II (Itens e Bonus Especiais!)', 'Tela de Novo Jogo (Save do Arc the Lad II no Memory Card)', 'Controle 1', 'Carregar um Clear Save de Arc the Lad II ao iniciar Arc the Lad III transfere dados especiais, dialogos extras com personagens classicos (como Poco, Lieza, Tosh e Shu) e acessorios bonus!', 'Eventos e itens extras desbloqueados durante a campanha', 'Tambem leia TODOS os livros da Biblioteca de Paysus para decifrar enigmas de missoes secretas e achar monstros raros em Amaidar Mt.!'],
+    ],
+    detonados: [
+      ['Detonado Completo: Guilda de Itio ate o Confronto Final da Academy', 1, 'Discos 1 e 2 (Guild Jobs -> Continentes -> Academy)', 'medio', 'Veja os capitulos completos no Livro do Detonado.', 'Limpe os Guild Jobs antes de avancar os arcos principais.'],
+    ],
+    tutoriais: [
+      ['Tutorial de Posicionamento Tatico (Costas/Flanco) e Guild Jobs', 'iniciante', 'Combate Tatico Arc the Lad III', 'Atacar inimigos pelas costas ou pelos flancos aumenta muito a taxa de acerto e dano critico!\nVerifique sempre a Guilda local apos cada evento principal: os Jobs rendem o dinheiro (Goz) e materiais de sintese necessarios para manter seu grupo equipado.', 'Posicionamento lateral/traseiro | Sintese nas oficinas | Cartas de Monstros com Theo'],
+    ],
+  },
+  {
+    slug: 'dragon-quest-vii-ps1',
+    titulo: 'Dragon Quest VII',
+    titulo_alternativo: 'Dragon Warrior VII (NA) / Eden no Senshitachi (JP)',
+    tipo_jogo: 'RPG',
+    sistema: 'PlayStation 1',
+    regioes: 'JP, NA',
+    tipo_lancamento: 'Oficial Retail',
+    ano: 2000,
+    lancamento_jp: '2000-08-26',
+    lancamento_na: '2001-10-31',
+    lancamento_pal: null,
+    dev: 'Heartbeat / ArtePiazza',
+    pub: 'Enix',
+    jogadores: 1,
+    descricao: 'O colossal JRPG em 2 discos da Enix (mais de 100 horas de aventura!) onde o Heroi, Kiefer, Maribel, Gabo, Melvin e Aira coletam Fragmentos de Pedra (Shards) para restaurar ilhas inteiras no passado e dominar o sistema de Vocacoes no Templo Dharma.',
+    poderes: [
+      ['Sistema de Vocacoes (Templo Dharma — Classes Humanas e de Monstros!)', 'Warrior, Mage, Priest -> Paladin, Sage, Godhand, Summoner e Hero!', 'habilidade', 'Apos libertar o Templo Dharma (~25h de jogo!), seus herois podem mudar de classe! Dominar combinacoes de classes basicas libera classes intermediarias e avancadas (ex: Warrior + Martial Artist = BattleMaster; Priest + Martial Artist = Paladin; BattleMaster + Paladin = GODHAND; 3 classes intermediarias = HERO!)', 'Evolui por numero de batalhas vencidas (nao por nivel!)', 'HABILIDADES DE CLASSES HUMANAS (como SwordDance, BigBang, Omniheal e Multiheal) ficam com o personagem mesmo ao trocar de classe no PS1!'],
+      ['Habilidades Quebradas do PS1 (SwordDance, HellFlame & Multiheal)', 'Combos de Vocacoes para Derrotar Orgodemir e Deus!', 'combo_tecnica', 'SWORDDANCE (Dancer + Warrior — ou classe intermediaria!): desfere 4 golpes seguidos por 0 MP!! | MULTIHEAL / OMNIHEAL (Sage/Hero): cura 100% do grupo! | MONSTER HEARTS: equipar coracoes de monstros no Templo Dharma permite aprender habilidades monstruosas permanentes (ex: Platinum King Jewel = imunidade magica!)!', 'Aprendidas no Templo Dharma', 'Um grupo com 2 personagens usando SwordDance (0 MP!) + 1 Sage/Hero curando limpa quase todos os chefes dos Discos 1 e 2!'],
+    ],
+    macetes: [
+      ['Regra de Ouro da Caca aos Shards (Fragmentos) + Mapa do Radar', 'Todas as Cidades e Masmorras (Passado e Presente!)', 'Controle 1', '1) Use sempre o comando TALK (conversar com aliados) e verifique o "Info / Next Shard" com a cartomante (Fortune Teller) sempre que travar procurando um Fragmento!\n2) SEMPRE revisite a versao do PRESENTE de cada ilha assim que restaura-la no Passado — quase toda ilha nova guarda 1 ou 2 Shards no Presente (ex: pote gigante em Dune Village, porao de Dharma Temple)!', 'Garante encontrar todos os 100+ Shards sem travar a campanha!', 'Tambem monte sua propria cidade (Immigrant Town) recrutando NPCs viajantes em pousadas para desbloquear lojas secretas e cassino!'],
+      ['Masmorras Post-Game Secretas (Bonus Dungeons & Batalha contra Deus!)', 'Apos derrotar Orgodemir e salvar o Clear Data (3 Mysterious Shards!)', 'Controle 1', 'Colete os 3 Mysterious Shards (incluindo o da sala final/Immigrant Town/Coral Cave) para abrir a Caverna Bonus no Templo -> enfrente o super-chefe secreto GOD (O Todo-Poderoso — vença em menos de 19 turnos para ganhar premios exclusivos como o God\'s Stone e abrir a 2ª dungeon secreta dos 4 Espiritos Elementais!)', 'Libera os maiores desafios de fim de jogo do PS1!', 'Ter o Heroi como Hero/Godhand com SwordDance e Melvin/Maribel com Omniheal e Insulatle e vital contra God!'],
+    ],
+    detonados: [
+      ['Detonado Completo: Ilha Estard -> Templo Dharma -> Orgodemir -> Disco 2', 1, 'Discos 1 e 2 (Passado/Presente -> Dharma -> Orgodemir -> Deus)', 'dificil', 'Veja os capitulos completos no Livro do Detonado.', 'Salve sempre na Igreja antes de cruzar portais de Fragmentos!'],
+    ],
+    tutoriais: [
+      ['Tutorial de Classes (Limite de Nivel por Area) e Salvar na Igreja', 'iniciante', 'Fundamentos Dragon Quest VII', 'Para subir o rank de uma Vocacao no Templo Dharma, o jogo exige vencer lutas em areas cujo teto de nivel seja igual ou maior que o seu (nao funciona matar Slimes no Lv.30 — use a Slime/Dharma area ou dungeons recentes!).\nComo todo Dragon Quest classico, voce salva o progresso conversando com padres nas Igrejas.', 'Templo Dharma (Trocar Vocacoes) | Igreja (Salvar/Reviver) | Talk (Dicas de historia)'],
+    ],
+  },
+  {
+    slug: 'legend-of-legaia-ps1',
+    titulo: 'Legend of Legaia',
+    titulo_alternativo: 'Legaia Densetsu (JP)',
+    tipo_jogo: 'RPG',
+    sistema: 'PlayStation 1',
+    regioes: 'JP, NA, PAL',
+    tipo_lancamento: 'Oficial Retail',
+    ano: 1998,
+    lancamento_jp: '1998-10-29',
+    lancamento_na: '1999-03-16',
+    lancamento_pal: '2000-05-05',
+    dev: 'Contrail',
+    pub: 'Sony Computer Entertainment',
+    jogadores: 1,
+    descricao: 'Um dos JRPGs mais originais do PlayStation 1, estrelado por Vahn, Noa e Gala enfrentando a Nevoa (Mist) com o lendario Tactical Arts System (combos de artes marciais via comandos direcionais ↑ ↓ ← →), invocacoes Ra-Seru e o super-chefe Lapis.',
+    poderes: [
+      ['Vahn (Meta), Noa (Terra) e Gala (Ozma) — Tactical Arts Combos!', 'Normal Arts, Hyper Arts, Super Arts e Miracle Arts (9 Blocos!)', 'combo_tecnica', 'Combine direcoes (↑ Alto, ↓ Baixo, ← Esquerda, → Direita) na barra de acoes para descobrir golpes de artes marciais!\n• Vahn: Somersault (↑↓↑), Hyper Elbow (←→←), Cyclone (↓↑↑↑), Burning Flare (→↓←↓←), Miracle Art Vahn\'s Craze (→↓←↑←↑→↓← — 99 AP!)\n• Noa: Lizard Tail (↑↓↑), Sonic Javelin (→↓→), Dolphin Attack (→→←→), Miracle Art Noa\'s Ark (←↑→↓↑←↓↓→ — 99 AP!)\n• Gala: Flying Knee (↓↑←), Battering Ram (←→↓), Miracle Art Biron\'s Rage (→→↓↑↓↑↓←← — 99 AP!)', 'Normal Arts funcionam assim que voce descobre o comando; Hyper Arts exigem ler os Livros Elementais!', 'Voce pode ENCADEAR 2 ou 3 Arts na mesma barra aproveitando a ultima direcao de uma Art como primeira da proxima!'],
+      ['Invocacoes Seru & Ra-Seru (Absorver Monstros em Batalha!)', 'Meta (Fogo), Terra (Vento), Ozma (Trovao), Palma, Spoon, Horn e Juggernaut!', 'magia_item', 'Quando voce mata um monstro Seru com ataque fisico (sem magia), ha chance de seu Ra-Seru ABSORVER aquele monstro — transformando-o em uma invocacao magica que evolui ate o Nivel 9! (Ex: Vera/Spoon/Horn = cura total do grupo; Palma/Nighto/Juggernaut = dano massivo!)', 'Equipar acessorios como Ivory Book aumenta muito a chance de absorcao!', 'Subir o nivel do Seru de cura (Vera -> Spoon -> Horn) economiza dezenas de itens de cura contra chefes!'],
+    ],
+    macetes: [
+      ['Invocacao Secreta JUGGERNAUT (Nivel 99!) e Super-Chefe LAPIS!', 'Mt. Dhini / Rim Elm (Apos Talisman) & Nivel 99', 'Controle 1', '• SUPER-CHEFE LAPIS: Retorne ao topo do Mt. Dhini perto do final do jogo — Lapis aparece como encontro aleatorio raro! Ele ZERA TODO O SEU MP no 1º turno (entao vença na base de Arts, Point Card e Spirit!) -> recompensa: o lendario acessorio EVIL MEDALLION / itens rarissimos!\n• INVOCACAO SECRETA JUGGERNAUT: Alcance o Nivel 99 com Vahn, Noa e Gala e volte a falar com o anciao/casa secreta em Rim Elm -> ganha o Talisman que invoca o proprio JUGGERNAUT!\n• MOEDAS INFINITAS (Cassino/Baka Fighter em Sol Tower): vença o minigame de luta em Sol Tower para trocar pontos por equipamentos raros e Livros de Hyper Arts!', 'Desbloqueia o maior desafio e a invocacao definitiva do jogo!', 'Truque do Point Card (comprado em Sol Tower): cada compra em lojas acumula pontos no Point Card — acumule 9.999+ pontos e use o Point Card como item em batalha para causar DANO MASSIVO FIXO ate contra Lapis e Cort!'],
+    ],
+    detonados: [
+      ['Detonado Completo: Rim Elm -> Mist Generators -> Sol Tower -> Conkram -> Cort', 1, 'Rim Elm -> Drake Castle -> Sol Tower -> Conkram -> Bio Castle (Juggernaut)', 'medio', 'Veja os capitulos completos no Livro do Detonado.', 'Use sempre SPIRIT antes do golpe carregado de um chefe para cortar o dano e encher a barra de AP!'],
+    ],
+    tutoriais: [
+      ['Tutorial de Spirit (Aumentar Barra de Combos + Defender!) e Encadeamento de Arts', 'iniciante', 'Tactical Arts System (TAS)', 'O comando SPIRIT e vital em Legend of Legaia: alem de reduzir drasticamente o dano recebido na rodada, ele EXPANDE sua barra de blocos de ataque no turno seguinte (permitindo encadear Super Arts e Miracle Arts de 9 blocos!).\nLembre-se de usar ataques fisicos (nao magias!) no golpe final de monstros Seru se quiser absorve-los.', 'Spirit (Defesa + Barra longa + AP) | ↑↓←→ (Comandos de Arts) | Encadeamento compartilhando setas'],
+    ],
+  },
+  {
+    slug: 'mega-man-x6-ps1',
+    titulo: 'Mega Man X6',
+    titulo_alternativo: 'Rockman X6 (Capcom PS1)',
+    tipo_jogo: 'ação/plataforma',
+    sistema: 'PlayStation 1',
+    regioes: 'JP, NA, PAL',
+    tipo_lancamento: 'Oficial Retail',
+    ano: 2001,
+    lancamento_jp: '2001-11-29',
+    lancamento_na: '2001-12-04',
+    lancamento_pal: '2002-02-08',
+    dev: 'Capcom',
+    pub: 'Capcom',
+    jogadores: 1,
+    descricao: 'O capitulo mais desafiador da trilogia X no PlayStation 1, introduzindo o sistema Nightmare, 128 Reploids para resgatar (com DNA Parts essenciais!), a agil Blade Armor, a ninja Shadow Armor, Zero ressuscitado e codigos diretos na tela de titulo.',
+    poderes: [
+      ['X (4 Armaduras: Falcon, Blade, Shadow e Ultimate) & Zero (Black Zero!)', 'Mach Dash (Blade), Imunidade a Espinhos/Giga Attack (Shadow) e Nova Strike (Ultimate)', 'magia_item', '• BLADE ARMOR (4 capsulas): Mach Dash (segurar Dash para pairar e disparar em 4 direcoes!) + ataque de sabre carregado!\n• SHADOW ARMOR (4 capsulas): IMUNE A ESPINHOS, gruda em paredes/tetos e tem Giga Attack devastador (mas NAO usa armas especiais de chefes!)\n• ZERO (Desbloqueado vencendo Nightmare Zero nas areas vermelhas!): combo de sabre + Guard Shell glitch (acerta multiplos hits por frame derretendo qualquer chefe em 2 segundos!)!', 'Colete as 4 capsulas de cada armadura ou ative Ultimate/Black Zero na tela de titulo', 'A Shadow Armor + DNA Part Jumper/Hyper Dash torna a temivel fase Gate\'s Lab 2 (cheia de espinhos!) muito mais tranquila!'],
+      ['Nightmare Souls, Hunter Ranks e os 128 Reploids', 'Resgate Rapido para Evitar Perder DNA Parts Permanentes!', 'habilidade', 'Cada uma das 8 fases guarda 16 Reploids (128 no total) — se um Nightmare flutuante tocar num Reploid antes de voce, ele se transforma e a DNA Part dele e PERDIDA PARA SEMPRE naquele save! Colete Nightmare Souls (azuis) para subir seu Hunter Rank (PA ate GA/UH) e equipar ate 4-5 DNA Parts simultaneas!', 'Priorize resgatar Reploids com Jumper, Hyper Dash, Shock Buffer e Speedster!', 'Sempre mate primeiro os pequenos virus Nightmare antes de se aproximar de um Reploid preso!'],
+    ],
+    macetes: [
+      ['Codigos Diretos da Tela de Titulo: ULTIMATE ARMOR X e BLACK ZERO!', 'Tela de Titulo (Com "Game Start" destacado — antes de iniciar Novo Jogo!)', 'Controle 1', '• ULTIMATE ARMOR X (Nova Strike infinito + Plasma Shot!): ←, ←, ←, → (3x Esquerda, 1x Direita!)\n• BLACK ZERO (Defesa dobrada + Sabre aprimorado + Shock Buffer!): L1, L1, L1, R2 (3x L1, 1x R2!)', 'Som metalico de confirmacao toca na tela de titulo!', 'Atenção: voce so pode ativar UM dos dois codigos por novo arquivo (digitar o segundo sobrescreve o primeiro) — Ultimate Armor X e a escolha mais forte para zerar X6 sem sofrer!'],
+      ['Como Desbloquear ZERO Rapidamente (Chefe Secreto Nightmare Zero!)', 'Qualquer fase marcada em VERMELHO (Nightmare Area) -> Portal Secreto', 'Controle 1', 'Visite uma fase afetada pelo fenomeno Nightmare (ex: Amazon Area de Commander Yammark -> entre no portal roxo secreto da area alternativa!) e derrote NIGHTMARE ZERO! Apos a luta, o verdadeiro ZERO retorna permanentemente jogavel na selecao!', 'Zero entra no elenco imediatamente (ou como Black Zero se ativou o codigo!)', 'Com Zero, use a tecnica GUARD SHELL (de Shield Sheldon) + ataques de sabre para acionar o famoso bug de multiplos hits que derrete High Max e Gate em segundos!'],
+    ],
+    detonados: [
+      ['Detonado Completo: 8 Mavericks -> Nightmare Zero -> Gate\'s Lab -> Sigma', 1, '8 Mavericks + Armaduras + High Max + Gate + Sigma', 'dificil', 'Veja os capitulos completos no Livro do Detonado.', 'Resgate os Reploids com Jumper e Hyper Dash antes de enfrentar Gate\'s Lab!'],
+    ],
+    tutoriais: [
+      ['Tutorial de Sistema Nightmare, Sabre de X e Preparacao para Gate\'s Lab', 'intermediario', 'Sobrevivendo em Mega Man X6', 'Em X6, X tambem pode usar o Z-Saber apertando ○ (otimo para cancelar combos e destruir virus Nightmare de perto!).\nAntes de entrar em Gate\'s Lab 1 e 2, garanta que voce coletou as 4 pecas da Blade Armor ou Shadow Armor e equipou Jumper + Hyper Dash (ou Ultimate Armor via codigo)!', '□ (Buster) | ○ (Z-Saber / Especial) | ✕ (Pulo) | R1/L1 (Dash / Trocar Arma)'],
+    ],
+  },
+  {
+    slug: 'tales-of-eternia-ps1',
+    titulo: 'Tales of Eternia',
+    titulo_alternativo: 'Tales of Destiny II (NA)',
+    tipo_jogo: 'RPG',
+    sistema: 'PlayStation 1',
+    regioes: 'JP, NA',
+    tipo_lancamento: 'Oficial Retail',
+    ano: 2000,
+    lancamento_jp: '2000-11-30',
+    lancamento_na: '2001-09-11',
+    lancamento_pal: null,
+    dev: 'Wolf Team / Namco Tales Studio',
+    pub: 'Namco',
+    jogadores: 4,
+    descricao: 'Obra-prima de Action-RPG 2D em 3 discos da Namco no PS1 (lancado nos EUA como Tales of Destiny II), unindo os mundos de Inferia e Celestia com combate frenetico Linear Motion Battle para ate 4 jogadores, Craymels, artes misticas e a extensao secreta Blue Earth.',
+    poderes: [
+      ['Reid, Farah, Meredy, Keele, Chat & Max — Linear Motion Battle System!', 'Slash/Thrust Arts, Craymel Cage Fringing e Artes Misticas (Aurora Wall / Blue Earth!)', 'combo_tecnica', 'Combos em tempo real estilo jogo de luta 2D! Reid evolui nivel de SLASH (espada) e THRUST (estocada) aprendendo golpes como Sonic Blade, Demon Hammer, Omega Demon Chaos e Rising Phoenix!\n• CRAYMEL FRINGING: transfira Greater Craymels (Undine, Sylph, Efreet, Gnome, Volt, Celsius, Shadow, Maxwell) entre as Gaiolas (Craymel Cages) de Meredy e Keele para fundir magias supremas (ex: Indignation, Meteor Swarm, Nurse, Resurrection)!', 'Ate 4 jogadores simultaneos em batalha com Multitap!', 'Configure atalhos de artes nos botoes e direcionais (✕ + ↑/↓/←/→) e use L2/R2 para comandar magias rapidas de Keele/Meredy!'],
+      ['Artes Misticas (Hi-Ougis) e a Tecnica Secreta BLUE EARTH!', 'Quasi Seal, Aurora Wall, Aurora Sword e Blue Earth!', 'tecnica_secreta', 'Nos momentos criticos (HP vermelho!), Reid pode acionar as lendarias Artes de Aurora apertando △ + □ + ✕ (ou ○ + ✕ conforme comando na tela)!\n• BLUE EARTH (Contra o Chefe Final Shizel/Nereid!): Quando Shizel lancar "Eternal Finality", segure TODOS os botoes / acione Aurora Wall -> encadeie Aurora Sword -> segure ✕ -> segure △ -> segure □ -> segure ○ na sequencia exata do brilho para contra-atacar com BLUE EARTH (cura total + 100.000 XP + derrota instantanea!)!', 'Um dos golpes secretos mais epicos de toda a serie Tales!', 'Tambem equipe o item Derris Emblem / habilidades de Max e Farah (Maximum Burst!) para combos devastadores!'],
+    ],
+    macetes: [
+      ['Chefe Secreto SEKUNDES (Craymel do Tempo!) e Tesouros do Pirata Aifread', 'Disco 3 (Celestia -> Ruins of Volt / Regulus Knoll / Caverna Secreta)', 'Controle 1', '1) SEKUNDES (Craymel Secreto do Tempo!): No Disco 3, com todos os 8 Greater Craymels (incluindo Maxwell em Inferia!), visite a sala secreta de Celestia/Volt para enfrentar o super-chefe SEKUNDES (tome cuidado com "Time Stop" e "Distortion" — leve Resurrection e All-Divides!) -> conquista o Greater Craymel mais raro do jogo!\n2) RECUPERAR CHAT E MAX: Complete as sidequests da cabana de Aifread (navio Van Eltia aprimorado com submarino e nave voadora Aifread!) para encontrar todos os tesouros submarinos e a ilha oculta!', 'Libera Sekundes, nave voadora, arenas de batalha e armas definitivas!', 'Em Inferia City (Arena) e Celestia (Arena), vença os campeonatos solo com Reid para ganhar o poderoso titulo/espada e enfrentar Cless & Arche (de Tales of Phantasia!) como chefes secretos!'],
+    ],
+    detonados: [
+      ['Detonado Completo: Inferia (Disco 1) -> Celestia (Disco 2) -> Eternia & Shizel (Disco 3)', 1, '3 Discos: Inferia -> Celestia -> Eternia -> Glimmer Spire -> Shizel\'s Castle', 'medio', 'Veja os capitulos completos no Livro do Detonado.', 'Equilibre os Craymels entre Meredy e Keele via Fringe para destravar Nurse e Indignation cedo!'],
+    ],
+    tutoriais: [
+      ['Tutorial de Combate 2D (Manual vs Semi-Auto), Cozinha (Wonder Chef) e Fringing', 'iniciante', 'Sistemas Tales of Eternia', 'Encontre o WONDER CHEF disfarçado de objetos estranhos nas cidades (ex: bonecos, frutas, lixeiras) para aprender receitas de culinaria que curam HP/TP gratis apos batalhas!\nNas opcoes de batalha, testar o modo MANUAL da controle total de pulos e combos de Reid (enquanto Semi-Auto corre automaticamente ate o alvo).', '○ (Atacar) | ✕ + Direcao (Artes) | □ (Defender) | L1/R1 (Atalhos de Magia de Aliados)'],
+    ],
+  },
+  {
+    slug: 'wild-arms-2-ps1',
+    titulo: 'Wild Arms 2',
+    titulo_alternativo: 'Wild ARMs: 2nd Ignition (JP)',
+    tipo_jogo: 'RPG',
+    sistema: 'PlayStation 1',
+    regioes: 'JP, NA',
+    tipo_lancamento: 'Oficial Retail',
+    ano: 1999,
+    lancamento_jp: '1999-09-02',
+    lancamento_na: '2000-04-30',
+    lancamento_pal: null,
+    dev: 'Media.Vision',
+    pub: 'Sony Computer Entertainment',
+    jogadores: 1,
+    descricao: 'Epico JRPG em 2 discos da Media.Vision no PS1 protagonizado pela forca-tarefa ARCADIA (Ashley/Knight Blazer, Brad, Lilka, Tim, Kanon e a secreta Marivel) enfrentando a organizacao Odessa e o demonio Lord Blazer com radar de mapa, Personal Skills e dezenas de super-chefes.',
+    poderes: [
+      ['Ashley (Knight Blazer!), Brad, Lilka, Tim, Kanon & Marivel', 'Force Abilities, ARMs, Mediums, Transformacao Knight Blazer e Red Power!', 'golpe_especial', '• ASHLEY (ARMs + KNIGHT BLAZER!): Ao atingir 100 FP (Force Points) apos o evento de Arctica, use ACCESS para se transformar no poderoso KNIGHT BLAZER (golpes devastadores como Banisher e Last Ignition — mas monitore sua barra para evitar sobrecarga!)\n• BRAD: Bazucas e ARMs pesadas (Lock On = critico garantido!) | LILKA: Magias Crest (Dual Cast / Mystic!) | TIM: Invocacoes dos 12 Guardians (Combine!) | KANON: golpes ciberneticos! | MARIVEL (Secreta!): Blue Magic ("Red Power") aprendida dos monstros!', 'Troque os 6 herois livremente NO MEIO DA BATALHA (sem perder turno!)', 'A possibilidade de trocar os 3 titulares com os 3 reservas a qualquer turno torna as lutas contra super-chefes muito mais estrategicas!'],
+      ['Sistema de Personal Skills (PS) e Ferramentas de Puzzle', 'Upgrades de Status, Imunidade a Status e Radar de Cidades (□)', 'habilidade', 'Cada nivel ganho concede pontos de PERSONAL SKILLS (PS) comprados em lojas — invista cedo em HP UP, STATUS LOCK (imunidade a confusao/veneno/morte!), FP UP e RESTORE!\nNo mapa-mundi, aperte □ (Search Radar) perto de onde os NPCs indicam para revelar cidades e masmorras ocultas no terreno!', 'Ferramentas exclusivas de cada personagem resolvem puzzles das dungeons', 'NAO deixe de instalar Personal Skills de resistencia elemental (Fire/Ice/Thunder/Dark Ward) antes dos super-chefes do Disco 2!'],
+    ],
+    macetes: [
+      ['Recrutar a Personagem Secreta MARIVEL (Crimson Noble!) e Pegar o Sheriff Star!', 'Disco 2 (Ilha Oculta -> Crimson Castle -> Ragu O Ragula!)', 'Controle 1', '1) RECRUTAR MARIVEL: No Disco 2 (com a nave voadora Lombardy!), visite a vila de Baskar/Guild Galad para pistas sobre o Castelo Vermelho (Crimson Castle) -> encontre a ilha secreta usando o Radar (□) e complete a masmorra do castelo para recrutar MARIVEL (a 6ª personagem secreta, unica capaz de aprender habilidades dos inimigos e abrir portas com o Electel!)!\n2) OS SUPER-CHEFES SECRETOS (Titanius, Bulkogidon, Xenon, Angolmois e RAGU O RAGULA!): Com o radar no Disco 2, localize as masmorras ocultas e vença o lendario dragao RAGU O RAGULA (equipe 100% resistencia a Fogo/Escuridao + Knight Blazer + Mystic/Full Revive!) para conquistar o acessorio definitivo SHERIFF STAR!', 'Desbloqueia a 6ª heroina jogavel e o acessorio mais forte do jogo!', 'Truque de Dinheiro/XP no Disco 2: use o Force "Mystic" de Lilka com um Lucky Card / Gella Card para dobrar o XP/dinheiro em chefes (e equipe Personal Skill "Up Prm"!)!'],
+    ],
+    detonados: [
+      ['Detonado Completo: 3 Prologos -> Odessa (Disco 1) -> Raypoints & Lord Blazer (Disco 2)', 1, 'Disco 1 (ARCADIA vs Odessa) -> Disco 2 (Raypoints, Marivel, Super-Chefes e Lord Blazer)', 'dificil', 'Veja os capitulos completos no Livro do Detonado.', 'Sempre use o Radar (□) no mapa-mundi apos falar com NPCs para revelar novas masmorras!'],
+    ],
+    tutoriais: [
+      ['Tutorial de Radar no Mapa (□), Force Points (FP) e Troca de Grupo em Combate', 'iniciante', 'Fundamentos Wild Arms 2', 'Em Wild Arms 2 as cidades e dungeons NAO aparecem no mapa ate voce chegar perto e apertar □ (Search Radar) — sempre leia as dicas de direcao dos NPCs (ex: "a nordeste de Meria")!\nSua barra de FP (Force Points) comeca igual ao seu Nivel em toda luta (ex: Nivel 45 = ja comeca com 45 FP!), facilitando muito ativar Lock On, Mystic e Knight Blazer!', '□ no mapa (Radar de Cidades) | △/Ferramentas nas dungeons | Troca livre de 6 herois em batalha'],
+    ],
+  },
+];

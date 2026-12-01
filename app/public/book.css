@@ -1,0 +1,1028 @@
+/* ============================================================================
+   LEITOR DE DETONADO EM FORMATO DE LIVRO 3D — ARQUIVO RETRÔ (SNES & PS1)
+   Animação realista de folha virando com perspectiva 3D e dobra nos cantos.
+   ============================================================================ */
+
+:root {
+  --desk-bg: #d9cca9;
+  --desk-deep: #c4b287;
+  --desk-grain: rgba(94, 74, 42, 0.055);
+  --bar-bg: #dfd0a8;
+  --bar-border: #8a754f;
+
+  --cover-outer: #5b4528;
+  --cover-inner: #785d38;
+  --cover-trim: #bfa054;
+
+  --paper-bg: #f6eed9;
+  --paper-edge: #e9dcba;
+  --paper-fold-shadow: rgba(68, 49, 24, 0.24);
+  --paper-line: #cfbe95;
+  --paper-callout: #efe3c4;
+  --paper-callout-border: #a38646;
+
+  --ink-main: #2a2115;
+  --ink-sub: #594933;
+  --ink-muted: #7a6950;
+  --accent: #9a7935;
+  --accent-soft: #e3d19d;
+  --accent-ink: #23190d;
+
+  --font-serif: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+  --font-sans: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+}
+
+body.theme-ps1 {
+  --desk-bg: #c6cdd6;
+  --desk-deep: #aeb7c4;
+  --desk-grain: rgba(34, 45, 60, 0.05);
+  --bar-bg: #c3cbd5;
+  --bar-border: #4f5d6d;
+
+  --cover-outer: #354251;
+  --cover-inner: #495a6d;
+  --cover-trim: #7d96b0;
+
+  --paper-bg: #f1f3f6;
+  --paper-edge: #dfe4ec;
+  --paper-fold-shadow: rgba(24, 34, 48, 0.26);
+  --paper-line: #b9c3cf;
+  --paper-callout: #e3e9f0;
+  --paper-callout-border: #5a7490;
+
+  --ink-main: #1d242c;
+  --ink-sub: #44505e;
+  --ink-muted: #687584;
+  --accent: #4c6987;
+  --accent-soft: #cfdbe8;
+  --accent-ink: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink-main);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      var(--desk-grain) 3px,
+      var(--desk-grain) 4px
+    ),
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.25), transparent 65%),
+    linear-gradient(180deg, var(--desk-bg) 0%, var(--desk-deep) 100%);
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ============================================================================
+   BARRA SUPERIOR DO LEITOR
+   ============================================================================ */
+.reader-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: var(--bar-bg);
+  border-bottom: 2px solid var(--bar-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.reader-bar-left,
+.reader-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reader-console-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 1px solid var(--bar-border);
+  background: var(--paper-bg);
+  color: var(--ink-sub);
+}
+
+.reader-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink-main);
+}
+
+.reader-select {
+  padding: 6px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--ink-main);
+  background: var(--paper-bg);
+  border: 1.5px solid var(--bar-border);
+  max-width: 260px;
+  cursor: pointer;
+}
+
+.reader-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reader-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink-main);
+  background: var(--paper-bg);
+  border: 1.5px solid var(--bar-border);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.reader-btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.reader-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.reader-btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--cover-outer);
+}
+
+.reader-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  background: var(--accent);
+}
+
+.reader-page-counter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  min-width: 112px;
+  text-align: center;
+  color: var(--ink-sub);
+  font-weight: 700;
+}
+
+/* ============================================================================
+   MESA E ESTRUTURA FÍSICA DO LIVRO
+   ============================================================================ */
+.desk-surface {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px 16px;
+  min-height: calc(100vh - 58px);
+}
+
+.reader-status {
+  padding: 28px 36px;
+  background: var(--paper-bg);
+  border: 2px solid var(--bar-border);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.14);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.book-shell {
+  width: min(1160px, 95vw);
+  height: min(720px, calc(100vh - 125px));
+  min-height: 540px;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.book-cover-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 12px 16px 14px;
+  border-radius: 6px 10px 10px 6px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--cover-outer) 0%,
+      var(--cover-inner) 48%,
+      var(--cover-outer) 50%,
+      var(--cover-inner) 52%,
+      var(--cover-outer) 100%
+    );
+  border: 2px solid var(--cover-outer);
+  box-shadow:
+    0 22px 46px rgba(18, 14, 8, 0.36),
+    0 6px 14px rgba(18, 14, 8, 0.22),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+/* Pilhas de páginas nas laterais indicando volume do livro */
+.book-paper-stack {
+  position: absolute;
+  top: 16px;
+  bottom: 18px;
+  width: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stack-left {
+  left: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--paper-edge) 0px,
+    var(--paper-bg) 1.5px,
+    var(--paper-line) 2.5px
+  );
+  border-radius: 3px 0 0 3px;
+  box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.25);
+  transition: width 0.3s ease;
+}
+
+.stack-right {
+  right: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--paper-line) 0px,
+    var(--paper-bg) 1.5px,
+    var(--paper-edge) 2.5px
+  );
+  border-radius: 0 3px 3px 0;
+  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.25);
+  transition: width 0.3s ease;
+}
+
+/* Palco 3D das folhas */
+.book-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 2400px;
+  transform-style: preserve-3d;
+  background: var(--paper-edge);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.page-slot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.28) 0%, transparent 72%),
+    var(--paper-bg);
+}
+
+.page-left {
+  left: 0;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 2px 0 0 2px;
+  box-shadow: inset -18px 0 28px -12px var(--paper-fold-shadow);
+}
+
+.page-right {
+  right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 0 2px 2px 0;
+  box-shadow: inset 18px 0 28px -12px var(--paper-fold-shadow);
+}
+
+/* Vinco central realista do livro aberto */
+.book-spine-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 34px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 32%,
+    rgba(0, 0, 0, 0.26) 49%,
+    rgba(255, 255, 255, 0.28) 51%,
+    rgba(0, 0, 0, 0.14) 64%,
+    transparent 100%
+  );
+}
+
+/* ============================================================================
+   FOLHA 3D ANIMADA (TROCA DE PÁGINA)
+   ============================================================================ */
+.flip-sheet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  z-index: 15;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.flip-sheet.dir-next {
+  left: 50%;
+  transform-origin: left center;
+  transform: rotateY(0deg);
+}
+
+.flip-sheet.dir-next.is-turning {
+  transition: transform 0.72s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transform: rotateY(-180deg);
+}
+
+.flip-sheet.dir-prev {
+  left: 0;
+  transform-origin: right center;
+  transform: rotateY(0deg);
+}
+
+.flip-sheet.dir-prev.is-turning {
+  transition: transform 0.72s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  background: var(--paper-bg);
+}
+
+.flip-front {
+  transform: rotateY(0deg);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.22);
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.22);
+}
+
+.flip-sheet.dir-next .flip-front {
+  box-shadow:
+    inset 18px 0 28px -12px var(--paper-fold-shadow),
+    -4px 0 18px rgba(0, 0, 0, 0.18);
+}
+
+.flip-sheet.dir-next .flip-back {
+  box-shadow:
+    inset -18px 0 28px -12px var(--paper-fold-shadow),
+    4px 0 18px rgba(0, 0, 0, 0.18);
+}
+
+.flip-sheet.dir-prev .flip-front {
+  box-shadow:
+    inset -18px 0 28px -12px var(--paper-fold-shadow),
+    4px 0 18px rgba(0, 0, 0, 0.18);
+}
+
+.flip-sheet.dir-prev .flip-back {
+  box-shadow:
+    inset 18px 0 28px -12px var(--paper-fold-shadow),
+    -4px 0 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Brilho / sombra dinâmica simulando a curvatura da folha de papel ao virar */
+.flip-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.flip-sheet.is-turning .flip-front::after {
+  opacity: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(255, 255, 255, 0.16) 45%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+}
+
+.flip-sheet.is-turning .flip-back::after {
+  opacity: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(255, 255, 255, 0.16) 55%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+}
+
+/* ============================================================================
+   CANTOS CLICÁVEIS (COM EFEITO DE FOLHA DOBRADA AO PASSAR O MOUSE)
+   ============================================================================ */
+.corner-trigger {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 96px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 12;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  transition: background-color 0.2s ease;
+}
+
+.corner-trigger:disabled {
+  display: none;
+}
+
+.corner-right {
+  right: 0;
+  justify-content: flex-end;
+}
+
+.corner-left {
+  left: 0;
+  justify-content: flex-start;
+}
+
+/* Triângulo de dobra de papel no canto inferior */
+.corner-right::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 36px 36px;
+  border-color: transparent transparent var(--desk-deep) transparent;
+  transition: border-width 0.22s ease;
+}
+
+.corner-right::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 36px 36px 0 0;
+  border-color: var(--paper-edge) transparent transparent transparent;
+  filter: drop-shadow(-3px -3px 4px rgba(0, 0, 0, 0.22));
+  transition: border-width 0.22s ease;
+}
+
+.corner-right:hover::before {
+  border-width: 0 0 64px 64px;
+}
+
+.corner-right:hover::after {
+  border-width: 64px 64px 0 0;
+}
+
+.corner-left::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 36px 36px 0;
+  border-color: transparent transparent var(--desk-deep) transparent;
+  transition: border-width 0.22s ease;
+}
+
+.corner-left::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 36px 0 0 36px;
+  border-color: var(--paper-edge) transparent transparent transparent;
+  filter: drop-shadow(3px -3px 4px rgba(0, 0, 0, 0.22));
+  transition: border-width 0.22s ease;
+}
+
+.corner-left:hover::before {
+  border-width: 0 64px 64px 0;
+}
+
+.corner-left:hover::after {
+  border-width: 64px 0 0 64px;
+}
+
+.corner-hint {
+  position: relative;
+  z-index: 2;
+  margin: 10px 12px 46px;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  background: var(--paper-callout);
+  border: 1px solid var(--paper-callout-border);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.corner-trigger:hover .corner-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   CONTEÚDO EDITORIAL DAS FOLHAS DO LIVRO
+   ============================================================================ */
+.leaf {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 34px 18px;
+  position: relative;
+}
+
+.leaf-running-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--paper-line);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.leaf-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--paper-line) transparent;
+}
+
+.leaf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--paper-line);
+  padding-top: 6px;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+/* Capa do Livro */
+.leaf-cover {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.14), transparent 70%),
+    linear-gradient(155deg, var(--cover-inner) 0%, var(--cover-outer) 100%);
+  color: #f6efe0;
+  border: 6px double rgba(255, 240, 200, 0.35);
+  margin: 10px;
+  height: calc(100% - 20px);
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.cover-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cover-trim);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 6px 0;
+}
+
+.cover-title {
+  margin: 10px 0 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  line-height: 1.15;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.cover-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.86;
+  font-style: italic;
+}
+
+.cover-art-frame {
+  margin: 12px auto;
+  width: 100%;
+  max-height: 250px;
+  border: 3px solid var(--cover-trim);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 5px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.cover-art-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 234px;
+  object-fit: cover;
+  filter: sepia(0.12) contrast(0.96);
+}
+
+.cover-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.cover-meta-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cover-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.cover-turn-cta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cover-trim);
+  letter-spacing: 0.05em;
+}
+
+/* Guarda / Ex-Libris (Esquerda da Capa) */
+.ex-libris {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 32px;
+  text-align: center;
+}
+
+.ex-libris-box {
+  border: 2px double var(--paper-callout-border);
+  background: var(--paper-callout);
+  padding: 18px 16px;
+}
+
+.ex-libris-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ex-libris-heading {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin: 8px 0;
+  color: var(--ink-main);
+}
+
+.ex-libris-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.ex-libris-cell {
+  padding: 7px 9px;
+  border: 1px solid var(--paper-line);
+  background: var(--paper-bg);
+}
+
+.ex-libris-cell strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+/* Sumário Interativo */
+.toc-heading {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  border-bottom: 2px solid var(--paper-callout-border);
+  padding-bottom: 6px;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toc-item-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 9px;
+  background: transparent;
+  border: 1px dashed var(--paper-line);
+  color: var(--ink-main);
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 14;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.toc-item-btn:hover {
+  background: var(--paper-callout);
+  border-color: var(--paper-callout-border);
+}
+
+.toc-item-page {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+/* Cabeçalhos de Capítulo e Tipografia de Livro */
+.chapter-banner {
+  border-top: 2px solid var(--paper-callout-border);
+  border-bottom: 2px solid var(--paper-callout-border);
+  background: var(--paper-callout);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.chapter-eyebrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.chapter-title {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.25;
+  color: var(--ink-main);
+}
+
+.chapter-route {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-sub);
+  font-style: italic;
+}
+
+.book-para {
+  margin: 0 0 9px;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.54;
+  text-align: justify;
+  color: var(--ink-main);
+}
+
+.book-para.dropcap::first-letter {
+  float: left;
+  font-size: 2.35rem;
+  line-height: 0.9;
+  padding-right: 6px;
+  padding-top: 3px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.book-step {
+  margin: 0 0 9px;
+  padding-left: 8px;
+  border-left: 2.5px solid var(--paper-line);
+  font-family: var(--font-serif);
+  font-size: 0.89rem;
+  line-height: 1.52;
+  color: var(--ink-main);
+}
+
+.book-step strong {
+  color: var(--ink-main);
+}
+
+/* Ilustrações & Diagramas nas Folhas do Livro */
+.book-figure {
+  margin: 6px 0 11px;
+  padding: 7px;
+  border: 1.5px solid var(--paper-line);
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.book-figure img {
+  display: block;
+  width: 100%;
+  max-height: 175px;
+  object-fit: cover;
+  border: 1px solid var(--paper-line);
+  filter: sepia(0.08) saturate(0.88);
+}
+
+.book-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--paper-line);
+  background: var(--paper-bg);
+}
+
+.book-figure figcaption {
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Caixa de Dicas de Chefes & Segredos */
+.book-callout {
+  margin: 10px 0 4px;
+  padding: 9px 11px;
+  background: var(--paper-callout);
+  border: 1.5px solid var(--paper-callout-border);
+  border-left-width: 4px;
+  font-size: 0.83rem;
+  line-height: 1.46;
+}
+
+.book-callout-title {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-sub);
+  margin-bottom: 4px;
+}
+
+/* Apêndice de Macetes & Comandos */
+.appendix-card {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--paper-line);
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.appendix-card h4 {
+  margin: 0 0 3px;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+}
+
+.appendix-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  background: var(--paper-callout);
+  border: 1px dashed var(--paper-callout-border);
+  padding: 4px 6px;
+  margin: 4px 0;
+  word-break: break-word;
+}
+
+.appendix-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-sub);
+}
+
+.desk-hint {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-sub);
+  text-align: center;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 860px) {
+  .book-shell {
+    height: auto;
+    min-height: 600px;
+  }
+
+  .book-cover-frame {
+    padding: 8px;
+  }
+
+  .book-paper-stack,
+  .book-spine-crease {
+    display: none;
+  }
+
+  .page-slot {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    border: 1px solid var(--paper-line);
+    box-shadow: none;
+  }
+
+  .page-left {
+    margin-bottom: 10px;
+  }
+
+  .flip-sheet {
+    display: none !important;
+  }
+
+  .corner-trigger {
+    width: 64px;
+  }
+}

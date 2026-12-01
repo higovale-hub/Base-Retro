@@ -1,0 +1,31 @@
+-- ============================================================================
+-- JOGO PLAYSTATION 1: Command & Conquer: Red Alert
+-- ID no Catalogo PS1: 599 | Sistema: PlayStation 1 (Multirregião) | Regioes: JP, NA, PAL
+-- Tipo do Jogo: estratégia
+-- Ano: 1997 | Desenvolvedora: Westwood Studios
+-- Arquivo: sql_ps1/por_jogo/21_command_and_conquer_red_alert_ps1.sql
+-- Conteudos: 2 poderes/comandos | 2 macetes de tela | 1 detonados | 1 tutoriais
+-- ============================================================================
+
+USE snes_retrogames;
+
+INSERT IGNORE INTO jogos_ps1 (id, slug, titulo, titulo_alternativo, tipo_jogo, sistema, regioes, tipo_lancamento, ano_lancamento, lancamento_jp, lancamento_na, lancamento_pal, desenvolvedora, publicadora, jogadores_max, descricao) VALUES
+    (599, 'command-and-conquer-red-alert-ps1', 'Command & Conquer: Red Alert', 'C&C: Red Alert (Westwood PS1)', 'estratégia', 'PlayStation 1 (Multirregião)', 'JP, NA, PAL', 'Oficial Retail', 1997, '1998-04-16', '1997-10-15', '1997-11', 'Westwood Studios', 'Electronic Arts', 2, 'Um dos maiores classicos de estrategia em tempo real (RTS) adaptados com perfeicao ao PlayStation 1 em 2 discos (Aliados e Sovieticos), com suporte ao PlayStation Mouse, cabo Link, Tesla Coils, Mammoth Tanks e codigos secretos de barra lateral.');
+
+-- 1) Poderes e Comandos
+INSERT INTO poderes_comandos_ps1 (jogo_id, categoria_dado_id, personagem_ou_item, nome_poder, subtipo, comando_botoes, condicao_uso, efeito_descricao) VALUES
+    (599, 1, 'Faccao Sovietica vs Faccao Aliada (Super-Armas e Unidades Iconicas)', 'Mammoth Tank, Tesla Coil, Iron Curtain vs Chronosphere, Cruisers e Tanya', 'magia_item', 'SOVIETICOS: forca bruta terrestre — Heavy/Mammoth Tanks (regeneram ate 50% HP + misseis antiaereos!), Tesla Coil (defesa eletrica mortal!), V2 Rocket e Iron Curtain (invencibilidade temporaria!)\nALIADOS: mobilidade, espionagem e dominio naval — Tanya (explode construcoes com C4!), Cruisers (artilharia naval de alcance absurdo!), Light/Medium Tanks e Chronosphere (teleporte de tanques!)', 'Disco 1 = Campanha Aliada | Disco 2 = Campanha Sovietica', 'Sempre construa varias Refinarias (Ore Refineries) e Ore Trucks cedo: quem domina a economia de minerio (especialmente Gemas!) vence qualquer mapa!'),
+    (599, 1, 'Atalhos de Controle do PS1 (Grupos de Exercito e Mouse)', 'Selecionar Todas as Unidades, Agrupar Times e Mover Camera', 'habilidade', 'Segurar □ + arrastar: caixa de selecao de multiplas unidades | L1/R1: alternar rapidamente entre o Mapa e a Barra Lateral de construcao! | Associar grupos de ataque no menu Teams para comandar esquadroes de tanques sem perder tempo!', 'Compativel com controle padrao ou PlayStation Mouse', 'Mantenha sempre sua energia (Power Plants) no verde — se ficar sem energia, suas Tesla Coils e radares desligam instantaneamente!');
+
+-- 2) Macetes de Tela e Codigos
+INSERT INTO macetes_tela_ps1 (jogo_id, categoria_dado_id, nome_macete, tela_aplicacao, controle_usado, codigo_ou_sequencia, confirmacao_esperada, efeito_descricao) VALUES
+    (599, 2, 'Codigos de Batalha (Barra Lateral): +1.000 Creditos, Revelar Mapa, Bomba Nuclear e Vitoria Instantanea!', 'Durante qualquer missao (abrir barra lateral/menu de Times, cancelar e digitar no controle!)', 'Controle 1', '• +1.000 Creditos (Dinheiro): □, □, ○, ✕, △, ○\n• Revelar Todo o Mapa (Sem Neblina!): □, △, ○, ✕, △, □\n• Vitoria Instantanea da Missao: ✕, □, □, ○, △, ○\n• Ataque Nuclear (Nuke!): ○, ✕, ○, △, □, △\n• Ataque Parabomb (Aviao de Bombas): □, ✕, ○, ○, ✕, △\n• Chronosphere / Chronoshift: △, ○, ○, □, □, ✕\n• Transformar Minerio em Ouro/Gemas: □, ○, □, ✕, ○, ○\n• Transformar Minerio em Civis: ✕, ○, △, △, ○, ✕', 'Som de confirmacao ativa o cheat imediatamente!', 'Funciona tanto na campanha dos Aliados quanto na dos Sovieticos para testar bombas nucleares ou destravar missoes dificeis!'),
+    (599, 2, 'Campanha Secreta das Formigas Gigantes (It Came From Red Alert!)', 'Menu Principal (Versao Retaliation / Bonus)', 'Controle 1', 'Dica de estrategia nas missoes dificeis (sem cheat): use Engenheiros (Engineers) dentro de APCs blindados para invadir a base inimiga e CAPTURAR o Construction Yard adversario em segundos — impedindo a IA de reconstruir edificios!', 'Tecnica oficial de "Engineer Rush" da era classica C&C', 'Capturar um Construction Yard da faccao inimiga permite construir unidades dos DOIS lados (ex: Mammoth Tanks + Cruisers) ao mesmo tempo!');
+
+-- 3) Detonados (Walkthroughs)
+INSERT INTO detonados_ps1 (jogo_id, categoria_dado_id, titulo, ordem_secao, parte_ou_mundo, dificuldade, conteudo_passo_a_passo, dicas_chefes_ou_segredos) VALUES
+    (599, 3, 'Detonado Estrategico: Economia de Gemas, Defesa de Base e Invasao Final', 1, '14 Missoes Aliadas (Disco 1) + 14 Missoes Sovieticas (Disco 2)', 'dificil', '1. Abertura de toda missao: Power Plant -> Ore Refinery -> Barracks -> War Factory -> 2ª Ore Refinery + 2º Ore Truck! Economia dobrada ganha guerras.\n2. Defesa: com Sovieticos, proteja as entradas com Tesla Coils + Flame Towers + Power Plants extras; com Aliados, combine Pillboxes, Turrets e Tanques em patrulha.\n3. Nas missoes internas (dentro de bases com Tanya ou Espioes), avance devagar atraindo um guarda por vez e exploda barris vermelhos para limpar salas cheias!\n4. Nos assaltos finais (Moscou / Londres), destrua primeiro as Power Plants inimigas para desligar todas as Tesla Coils e defesas antiaereas antes de mandar sua coluna principal de Mammoth/Medium Tanks!', 'Sempre construa um Service Depot para consertar tanques danificados por uma fracao do preco de construir novos!');
+
+-- 4) Tutoriais e Mecanicas
+INSERT INTO tutoriais_ps1 (jogo_id, categoria_dado_id, titulo, nivel, topico, conteudo_tutorial, comandos_relacionados) VALUES
+    (599, 4, 'Tutorial de Economia (Minerio vs Gemas) e Gerenciamento de Energia', 'iniciante', 'RTS no Controle de PS1', 'Gemas coloridas valem o DOBRO do minerio amarelo comum — sempre expanda uma Refinaria perto de campos de Gemas assim que limpar o mapa.\nNunca ataque uma base inimiga com tanques isolados: acumule um esquadrao de 10 a 15 tanques pesados e ataque focado nas Usinas de Energia e na Fabrica de Guerra inimiga.', '□ (Selecionar / Arrastar caixa) | ✕ (Mover / Atacar) | ○ (Cancelar) | L1/R1 (Mapa <-> Barra Lateral)');

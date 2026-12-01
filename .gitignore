@@ -1,0 +1,29 @@
+# Dependências e builds
+node_modules
+dist
+dist-ssr
+.vite
+
+# Arquivos locais e sistema operacional
+*.local
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Variáveis de ambiente e segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# AWS Amplify (saídas geradas e segredos — nunca versionar)
+.amplify
+amplify_outputs*
+amplifyconfiguration*
+
+# Logs, pacotes temporários e caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo
+*.zip

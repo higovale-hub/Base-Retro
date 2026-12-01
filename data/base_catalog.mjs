@@ -1,0 +1,447 @@
+// ============================================================================
+// CATALOGO BASE: TIPOS DE JOGO, CATEGORIAS DE DADO E JOGOS DE OUTROS GENEROS
+// ============================================================================
+
+export const tiposJogo = [
+  ['luta', 'Jogos de combate 1 contra 1 com golpes especiais, combos e finalizacoes.'],
+  ['corrida', 'Jogos focados em velocidade, gerenciamento de pista, nitro e campeonatos.'],
+  ['plataforma', 'Jogos focados em saltos precisos, exploracao de fases e coleta de itens.'],
+  ['ação', 'Jogos de acao arcade, reflexos rapidos e combate dinamico.'],
+  ['ação/plataforma', 'Jogos de plataforma com forte enfase em combate, tiros e chefes.'],
+  ['ação/aventura', 'Jogos de exploracao ampla, calaboucos, equipamentos e resolucao de enigmas.'],
+  ['RPG', 'Jogos de interpretacao com progressao de niveis, narrativa profunda e combate por turnos/ATB.'],
+  ["beat 'em up", 'Jogos de pancadaria lateral contra ondas de inimigos e chefes de fase.'],
+  ['esporte', 'Simulacoes e jogos arcade de modalidades esportivas (futebol, basquete, tenis, pesca, golfe, etc.).'],
+  ['tiro', 'Jogos de tiro em primeira/terceira pessoa, rail shooters e lightgun (Super Scope).'],
+  ["shoot 'em up", 'Jogos de navinha (shmups) horizontais e verticais com ondas de tiros e chefes.'],
+  ['puzzle', 'Jogos de raciocinio logico, encaixe de pecas e quebra-cabecas.'],
+  ['estratégia', 'Jogos de estrategia em tempo real, tatica por turnos e guerra.'],
+  ['simulação', 'Simuladores de construcao, voo, gerenciamento, vida e negocios.'],
+  ['tabuleiro/cartas', 'Jogos de tabuleiro (Shogi, Mahjong, xadrez, Go), cartas, pachinko e cassino.'],
+  ['pinball', 'Mesas digitais de pinball.'],
+  ['quiz', 'Jogos de perguntas, respostas e trivia.'],
+  ['educativo', 'Jogos educativos e de aprendizagem infantil/escolar.'],
+  ['musical', 'Jogos de ritmo, musica e danca.'],
+];
+
+export const categoriasDado = [
+  [1, 'poderes_comandos', 'Poderes e Comandos', 'Comandos de golpes especiais, fatalities, habilidades, magias e tecnicas secretas.'],
+  [2, 'macetes_tela', 'Macetes de Tela e Codigos', 'Codigos inseridos em telas de titulo, selecao, VS, menus, passwords e segredos.'],
+  [3, 'detonados', 'Detonados (Walkthroughs)', 'Guias passo a passo de fases, ordem de chefes, rotas secretas e finais.'],
+  [4, 'tutoriais', 'Tutoriais e Mecanicas', 'Guias de controles, tecnicas avancadas, sistemas de jogo e escolha de personagens/veiculos.'],
+];
+
+export const jogosOutrosGeneros = [
+  {
+    slug: 'top-gear',
+    titulo: 'Top Gear',
+    tipo_jogo: 'corrida',
+    ano: 1992,
+    dev: 'Gremlin Graphics',
+    pub: 'Kemco',
+    jogadores: 2,
+    descricao: 'Classico de corrida arcade no SNES com 4 carros distintos, gerenciamento de combustivel e nitro, trilha marcante e passwords por pais.',
+    poderes: [
+      ['Todos os Carros', 'Acionamento de Nitro', 'habilidade', 'Y (ou botao configurado para Nitro)', 'Possuir cargas de Nitro disponiveis na corrida', 'Aumenta drasticamente a velocidade acima do limite normal do carro; ideal em retas longas ou na saida de curvas fechadas.'],
+      ['Todos os Carros (P1)', 'Hyper Grip (Curva Travada)', 'tecnica_secreta', 'Manter Acelerador pressionado + tocar/segurar Freio ao virar na Lock Speed', 'Somente Player 1 e sem Nitro ativo', 'Permite fazer curvas fechadas em maxima aderencia sem derrapar (White 201 km/h, Blue 212 km/h, Purple 217 km/h, Red 230 km/h).'],
+      ['Pit Stop', 'Abastecimento Acelerado', 'habilidade', 'Segurar ↑ (Cima) no D-Pad dentro do Pit Lane', 'Durante parada nos boxes', 'Acelera visivelmente a velocidade de reabastecimento de combustivel, economizando segundos cruciais.'],
+    ],
+    macetes: [
+      ['Passwords de Paises (Amateur)', 'Menu Principal -> Continue Country (Dificuldade Amateur)', 'Controle 1', 'South America: MOONBATH | Japan: GEARBOX_ | Germany: CAR_PARK | Scandinavia: ROAD_HOG | France: EMULATOR | Italy: ANALYSER | U.K.: HORIZONS', 'Carrega diretamente o pais escolhido', 'Permite saltar para qualquer campeonato na dificuldade Amateur (use espaco onde houver "_").'],
+      ['Passwords de Paises (Pro)', 'Menu Principal -> Continue Country (Dificuldade Pro)', 'Controle 1', 'South America: FOUR_MEG | Japan: LEGEND_ | Germany: THEWORLD | Scandinavia: LETSRACE | France: ALCHEMY_ | Italy: A_LOOPER | U.K.: SEASONAL', 'Carrega diretamente o pais escolhido', 'Permite saltar para qualquer campeonato na dificuldade Pro.'],
+      ['Passwords de Paises (Champion)', 'Menu Principal -> Continue Country (Dificuldade Champion)', 'Controle 1', 'South America: EDUCATED | Japan: OILCLOTH | Germany: WRECKAGE | Scandinavia: CARACOLE | France: EPYLLION | Italy: GLUCAGON | U.K.: KEELSON_', 'Carrega diretamente o pais escolhido', 'Permite acessar diretamente qualquer campeonato na dificuldade mais alta (Champion).'],
+      ['Tela Secreta de Creditos', 'Menu Principal -> Modo 2 Players -> Tela de Nomes', 'Controle 1 e 2', 'Nome P1: "_DISPLAY" | Nome P2: "_CREDITS" (iniciando com espaco em branco) -> End', 'Os creditos da equipe comecam a rolar', 'Exibe a tela oculta de creditos dos desenvolvedores da Gremlin Graphics.'],
+    ],
+    detonados: [
+      ['Detonado dos 8 Campeonatos e Estrategia de Pit Stop', 1, 'USA, South America, Japan, Germany, Scandinavia, France, Italy e U.K.', 'medio', '1. Inicio da corrida: Nunca gaste Nitro na largada com o pelotao fechado; aguarde ultrapassar o trafego inicial.\n2. Gerenciamento de combustivel: Observe o medidor de gasolina a partir da penultima volta. Entre no Pit Lane apenas quando realmente precisar, segurando ↑ no D-Pad para abastecer mais rapido.\n3. Curvas cegas e colinas: Memorize as placas de sinalizacao no topo da pista; reduza levemente antes das curvas em "S" de Alemanha, Franca e Reino Unido.\n4. Use o Nitro restante na reta final da ultima volta para garantir a lideranca nos metros decisivos.', 'Na dificuldade Champion, carros com menor consumo (Sidewinder e Weasel) muitas vezes evitam uma parada extra nos boxes, compensando a velocidade final menor.'],
+    ],
+    tutoriais: [
+      ['Tutorial de Escolha de Carros e Cambio Manual vs Automatico', 'iniciante', 'Selecao de Veiculo e Direcao', 'Cada um dos 4 carros de Top Gear atende a um perfil de jogador:\n- Cannibal (Vermelho): Maior velocidade maxima (236 km/h) e aceleracao rapida, mas baixa aderencia e alto consumo de combustivel (ideal para veteranos).\n- Sidewinder (Branco): Menor velocidade (210 km/h), porem otima estabilidade e baixissimo consumo (excelente para iniciantes e corridas longas).\n- Razor (Roxo): Equilibrio solido entre velocidade, curvas e consumo.\n- Weasel (Azul): Boa estabilidade e economia de combustivel com desempenho consistente.\nDica: Trocar para Cambio Manual permite segurar a marcha mais tempo nas subidas e alcancar aceleracao superior ao cambio automatico.', 'Acelerador / Freio / Troca de Marcha / Nitro'],
+    ],
+  },
+  {
+    slug: 'super-mario-kart',
+    titulo: 'Super Mario Kart',
+    tipo_jogo: 'corrida',
+    ano: 1992,
+    dev: 'Nintendo EAD',
+    pub: 'Nintendo',
+    jogadores: 2,
+    descricao: 'Precursor dos jogos de corrida de kart usando Mode 7 no SNES, com itens, copas ate 150cc e codigos secretos de tela.',
+    poderes: [
+      ['Todos os Pilotos', 'Rocket Start (Largada Turbo)', 'habilidade', 'Segurar B (Acelerador) entre a 1ª e a 2ª luz vermelha do Lakitu', 'Contagem regressiva da largada', 'Garante uma arrancada explosiva na largada sem patinar o motor.'],
+      ['Todos os Pilotos', 'Pulo e Derrapagem (Power Slide)', 'habilidade', 'Pressionar R ou L + direcionar curva no D-Pad', 'Em curvas fechadas ou para saltar obstaculos', 'Salta sobre manchas de oleo/cascos e permite contornar curvas fechadas mantendo alta velocidade.'],
+      ['Item Pena (Feather)', 'Salto de Atalho', 'magia_item', 'Pressionar A com a Pena no inventario', 'Especialmente em Ghost Valley e Koopa Beach', 'Lanca o kart bem alto no ar, permitindo pular muros, abismos e cortar grandes trechos da pista.'],
+    ],
+    macetes: [
+      ['Personagem Encolhido (Mini Racer)', 'Tela de Selecao de Piloto (Grand Prix)', 'Controle 1', 'Destacar o piloto, segurar Y e pressionar A', 'O piloto encolhe na tela de selecao', 'Inicia a corrida em tamanho minusculo (mesma velocidade maxima, mas pode ser esmagado pelos rivais; pegar Cogumelo restaura o tamanho).'],
+      ['Liberar Special Cup Imediatamente', 'Tela de Selecao de Copa (Time Trial ou 2P Match Race)', 'Controle 1', 'Com o cursor em Mushroom Cup, pressionar: L, R, L, R, L, L, R, R, A', 'A Special Cup aparece liberada para selecao', 'Desbloqueia instantaneamente as pistas da Special Cup (incluindo Rainbow Road) sem precisar vencer a 100cc.'],
+    ],
+    detonados: [
+      ['Detonado das Copas (Mushroom, Flower, Star e Special Cup 150cc)', 1, 'Grand Prix 50cc, 100cc e 150cc', 'medio', '1. Mushroom e Flower Cup: Foque em coletar 10 moedas logo na primeira volta para atingir velocidade maxima e evitar rodar ao encostar nos rivais.\n2. Star Cup (100cc): Domine o pulo com R/L em Koopa Beach e Ghost Valley para cortar curvas; vencer Ouro nas 3 copas em 100cc libera a Special Cup.\n3. Special Cup (150cc): Em Donut Plains 3 e Vanilla Lake 2, evite blocos de gelo e agua; em Rainbow Road, nunca use derrapagem exagerada perto das bordas sem mureta — prefira soltar brevemente o acelerador nas curvas de 90 graus.', 'Na 150cc os rivais de CPU usam habilidades exclusivas (como ovos de Yoshi e estrelas de Mario); guarde um Casco Verde ou Banana atras do kart segurando A ou use a Pena para atalhos.'],
+    ],
+    tutoriais: [
+      ['Tutorial de Classes de Pilotos, Moedas e Derrapagem Controlada', 'iniciante', 'Mecanicas de Corrida', 'Os 8 pilotos dividem-se em 4 classes ocultas:\n- Equilibrados (Mario e Luigi): Bons em tudo.\n- Aceleracao (Toad e Koopa Troopa): Recuperam rapido apos colisoes e fazem curvas com facilidade.\n- Direcao/Manobra (Princesa e Yoshi): Otimo controle em pistas sinuosas.\n- Pesados (Bowser e Donkey Kong Jr.): Maior velocidade final, mas aceleracao lenta.\nRegra de Ouro das Moedas: Sempre tente carregar 10 moedas — elas aumentam sua velocidade maxima. Se ficar com 0 moedas e encostar em outro kart, voce rodara na pista automaticamente!', 'B (Acelerar) | R/L (Pular/Derrapar) | A (Usar Item)'],
+    ],
+  },
+  {
+    slug: 'f-zero',
+    titulo: 'F-Zero',
+    tipo_jogo: 'corrida',
+    ano: 1990,
+    dev: 'Nintendo EAD',
+    pub: 'Nintendo',
+    jogadores: 1,
+    descricao: 'Titulo de lancamento do SNES que popularizou o Mode 7 com corridas futuristas em altissima velocidade e sistema de boost S-JET.',
+    poderes: [
+      ['Todos os Veiculos', 'Super Jet (S-JET Boost)', 'habilidade', 'Pressionar A (com pelo menos 1 carga "S" acumulada)', 'Ganha 1 S-JET por volta concluida (max. 3)', 'Ativa propulsao extra que eleva a nave bem acima da velocidade maxima; use em retas ou apos rampas de salto.'],
+      ['Todos os Veiculos', 'Curva com Inclinacao Lateral', 'habilidade', 'L (inclinar esquerda) ou R (inclinar direita) + D-Pad + soltar/tocar B', 'Curvas fechadas de 90° e hairpins', 'Estabiliza a derrapagem nas curvas sem bater nas muretas eletricas que drenam energia e velocidade.'],
+      ['Todos os Veiculos', 'Controle Aereo em Jump Plates', 'habilidade', 'Segurar ↓ (planagem longa) ou ↑ (queda rapida) no ar', 'Apos passar por placas amarelas de salto', 'Controla a distancia do salto para vencer abismos longos ou evitar cair fora da pista.'],
+    ],
+    macetes: [
+      ['Desbloquear Dificuldade Master', 'Menu de Selecao de Liga e Dificuldade', 'Controle 1', 'Vencer todas as 3 Ligas (Knight, Queen e King) na dificuldade Expert', 'Opcao "Master" surge na selecao de classe', 'Libera a classe de dificuldade maxima com adversarios extremamente agressivos e ritmo implacavel.'],
+    ],
+    detonados: [
+      ['Detonado das 3 Ligas: Knight, Queen e King League', 1, 'Knight League -> Queen League -> King League (Fire Field)', 'dificil', '1. Knight League: Aprenda o tempo das curvas em Big Blue e compense o vento lateral constante em Death Wind I.\n2. Queen League: Em Port Town I, use freio leve nas curvas de 90°; em White Land I e II, evite virar bruscamente sobre placas magneticas escorregadias.\n3. King League: A pista final Fire Field combina minas terrestres, pistas estreitas sobre lava e curvas fechadissimas. Reduza o ritmo na faixa rosa do Pit Area para recuperar mais energia e guarde seus S-JETs para a reta final da 5ª volta.', 'A cada 10.000 pontos voce ganha uma nave reserva extra. Na King League, Fire Stingray oferece a melhor velocidade de ponta, enquanto Wild Goose resiste melhor as minas.'],
+    ],
+    tutoriais: [
+      ['Tutorial de Pilotagem em Mode 7 e Escolha da Nave Ideal', 'intermediario', 'Pilotagem Avancada', 'Em F-Zero, bater nas muretas drena energia e derruba drasticamente a velocidade. Nas curvas fechadas, solte o acelerador por uma fracao de segundo (ou toque levemente o freio) enquanto usa L ou R para inclinar a nave e reacelere na saida.\nEscolha da nave:\n- Blue Falcon: Equilibrada para aprender a Knight League.\n- Golden Fox: Aceleracao absurda para circuitos tecnicos, mas armadura fragil.\n- Wild Goose: Alta resistencia para suportar impactos e minas.\n- Fire Stingray: Maior velocidade maxima (>400 km/h), imbativel nas maos de quem evita colisoes.', 'B (Acelerar) | L/R (Inclinar curva) | A (S-JET Boost)'],
+    ],
+  },
+  {
+    slug: 'super-mario-world',
+    titulo: 'Super Mario World',
+    tipo_jogo: 'plataforma',
+    ano: 1990,
+    dev: 'Nintendo EAD',
+    pub: 'Nintendo',
+    jogadores: 2,
+    descricao: 'Aventura de plataforma marcante do SNES com 96 saidas, estreia do Yoshi, Capa Pena, Star Road e Special Zone.',
+    poderes: [
+      ['Cape Mario', 'Voo Infinito com a Capa', 'habilidade', 'Correr com Y ate encher velocidade -> Pular (B) -> Ritmar ← e → no D-Pad', 'Equipado com Pena (Cape Feather)', 'Mantem Mario planando indefinidamente no ar ao alternar leves toques para tras e para frente no ritmo certo.'],
+      ['Cape Mario', 'Dive-Bomb (Mergulho Explosivo)', 'habilidade', 'Segurar Y + ↓ no ar enquanto voa com a Capa', 'Durante voo com a Capa', 'Faz Mario mergulhar de cabeca contra o solo, gerando um tremor que derrota inimigos na tela.'],
+      ['Mario / Luigi', 'Spin Jump (Salto Giratorio)', 'habilidade', 'Pressionar A', 'A qualquer momento', 'Permite quicar sobre inimigos com espinhos (como Spinies e plantas), destruir blocos giratorios e desmontar do Yoshi no ar.'],
+      ['Yoshi', 'Poderes por Cor de Casco', 'habilidade', 'Engolir casco com Y (Vermelho = Fogo; Azul = Voar; Amarelo = Terremoto)', 'Montado no Yoshi (Yoshi colorido ativa efeito com qualquer casco)', 'Cada cor de casco confere uma habilidade especial diferente; o Yoshi Azul voa com qualquer casco na boca.'],
+    ],
+    macetes: [
+      ['Reentrar em Castelos e Fortalezas Destruidos', 'Mapa do Mundo (Overworld)', 'Controle 1', 'Posicionar Mario sobre o castelo ja derrotado e segurar L + R + pressionar A', 'Mario entra novamente no castelo', 'Permite rejogar qualquer castelo dos Koopalings mesmo apos sua demolicao.'],
+      ['Top Secret Area (Itens e Vidas Infinitas)', 'Mapa de Donut Plains (apos saida secreta de Donut Ghost House)', 'Controle 1', 'Sair pela saida secreta de Donut Ghost House para abrir o caminho ao norte', 'Novo ponto de fase aparece no mapa', 'Libera uma fase sem inimigos com blocos de Pena/Flor, Yoshi e vidas extras que podem ser repetidos indefinidamente.'],
+    ],
+    detonados: [
+      ['Detonado: Rota Rapida pela Star Road e Desbloqueio da Special Zone', 1, 'Donut Plains -> Star Road -> Valley of Bowser / Special Zone', 'medio', '1. Rota Rapida ate Bowser: Encontre a saida secreta (chave e fechadura) em Donut Plains 1, passe por Donut Secret 1 e ache a saida secreta da Donut Ghost House para liberar o caminho ate a Star Road.\n2. Na Star Road, complete as saidas secretas (com chave) de Star World 1, 2, 3 e 4.\n3. Em Star World 5, use a estrela central para se teletransportar diretamente para a entrada do castelo do Bowser (Front Door ou Back Door).\n4. Special Zone: Conclua a saida secreta de Star World 5 para acessar as 8 fases mais dificeis do jogo (Gnarly, Tubular, Way Cool, Awesome, Groovy, Mondo, Outrageous e Funky).', 'Completar todas as 8 fases da Special Zone altera permanentemente a paleta de cores do mapa para outono e muda o visual dos Koopas para mascaras do Mario.'],
+    ],
+    tutoriais: [
+      ['Tutorial de Movimentacao Avancada: Capa, Itens e Escalada', 'intermediario', 'Controles e Segredos de Fase', '1. Voo Infinito com a Capa: Apos decolar correndo com Y, solte o direcional frontal e de toques ritmicos para tras (←) toda vez que Mario comecar a mergulhar; isso faz a capa inflar e subir novamente, permitindo cruzar fases inteiras pelo ceu.\n2. Subir cipos carregando itens (como chaves ou P-Switch): Encoste no cipo segurando o item com Y, segure ↑, solte Y para jogar o item para cima e imediatamente agarre o cipo segurando Y — Mario pegara o item no ar enquanto sobe!\n3. Sempre guarde uma Pena ou Cogumelo na caixa de reserva (Select libera o item a qualquer momento).', 'Y (Correr/Segurar) | B (Pular) | A (Spin Jump) | Select (Soltar Reserva)'],
+    ],
+  },
+  {
+    slug: 'donkey-kong-country',
+    titulo: 'Donkey Kong Country',
+    tipo_jogo: 'plataforma',
+    ano: 1994,
+    dev: 'Rare',
+    pub: 'Nintendo',
+    jogadores: 2,
+    descricao: 'Plataforma revolucionaria em graficos pre-renderizados com Donkey e Diddy Kong, animais ajudantes e codigos classicos como BARRAL.',
+    poderes: [
+      ['Donkey / Diddy Kong', 'Roll Jump (Salto Apos Rolamento)', 'habilidade', 'Pressionar Y para rolar alem da beirada da plataforma -> Pressionar B no ar', 'Qualquer plataforma com beirada', 'Permite saltar mesmo apos sair da borda rolando, alcancando plataformas distantes e barris escondidos.'],
+      ['Donkey Kong', 'Hand Slap (Tapa no Chao)', 'habilidade', '↓ + Y', 'No chao com Donkey Kong', 'Golpeia o solo derrotando inimigos pequenos como Klumps/Gnawties e revelando cachos de bananas enterrados.'],
+      ['Rambi / Winky / Enguarde', 'Habilidades dos Animais Amigos', 'habilidade', 'Rambi: Y (Investida) | Enguarde: B/Y (Estocada aquatica) | Winky: B (Super Pulo)', 'Montado no animal correspondente', 'Rambi quebra paredes secretas para fases de bonus; Enguarde derrota inimigos marinhos; Winky alcanca areas muito altas.'],
+    ],
+    macetes: [
+      ['Codigo BARRAL (50 Vidas)', 'Tela de Selecao de Arquivo -> Destacar "Erase Game"', 'Controle 1', 'B, A, R, R, A, L', 'Som de bonus/macaco confirmando', 'Inicia qualquer arquivo de jogo com 50 vidas extras em vez das 5 padrao.'],
+      ['Menu de Pratica de Fases Bonus (DYDDY)', 'Abertura com Cranky Kong tocando musica na vitrola', 'Controle 1', '↓, Y, ↓, ↓, Y', 'Abre menu especial de selecao de bonus', 'Permite escolher e praticar qualquer sala de bonus do jogo diretamente.'],
+      ['Modo 2 Jogadores "Bad Buddy"', 'Tela de Selecao de Arquivo -> Destacar "Erase Game"', 'Controle 1', 'B, A, ↓, B, ↑, ↓, ↓, Y', 'Som de confirmacao', 'No modo cooperativo 2P Team, o jogador inativo pode roubar o controle a qualquer momento apertando Select.'],
+      ['Music Test (Darby Day)', 'Tela de Selecao de Arquivo -> Destacar "Erase Game"', 'Controle 1', '↓, A, R, B, Y, ↓, A, Y', 'Som de confirmacao', 'Permite alternar e ouvir todas as musicas da trilha sonora apertando Select no menu.'],
+    ],
+    detonados: [
+      ['Detonado: Atalhos Secretos, Fases Criticas e Chefe King K. Rool', 1, 'Kongo Jungle ate Gang-Plank Galleon (King K. Rool)', 'medio', '1. Jungle Hijinxs: Pegue o rinoceronte Rambi e volte/avance derrubando paredes rachadas para abrir salas de bonus e ganhar vidas cedo.\n2. Mine Cart Madness: Pule sobre o primeiro barril de carrinho e caia na parede esquerda para ativar o atalho classico da fase.\n3. Chefe Final King K. Rool (Gang-Plank Galleon): Salte sobre a coroa arremessada e pise na cabeca dele enquanto estiver sem protecao. Na segunda fase, desvie das balas de canhao caindo do ceu; cuidado com os creditos falsos ("Kredits") — a luta recomeca de surpresa!', 'Para atingir 101%, encontre todas as salas de bonus; fases com todas as salas descobertas exibem um ponto de exclamacao "!" ao lado do nome no mapa.'],
+    ],
+    tutoriais: [
+      ['Tutorial de Diferencas entre Donkey e Diddy Kong e Busca pelos 101%', 'iniciante', 'Personagens e Exploracao', 'Alternar entre os dois Kongs (botao Select) e fundamental:\n- Diddy Kong: Mais rapido, salta mais longe e segura barris a frente do corpo (funcionando como escudo contra inimigos frontais!).\n- Donkey Kong: Mais pesado e forte, capaz de esmagar inimigos grandes como Krushas pisando neles diretamente e revelar segredos com o Hand Slap (↓ + Y).\nDica de Ouro: Pratique o Roll Jump (rolar alem da borda com Y e pular no ar com B) para alcancar barris bonus inacessiveis com saltos normais.', 'Select (Trocar Kong) | Y (Correr/Rolar/Segurar Barril) | B (Pular)'],
+    ],
+  },
+  {
+    slug: 'mega-man-x',
+    titulo: 'Mega Man X',
+    tipo_jogo: 'ação/plataforma',
+    ano: 1993,
+    dev: 'Capcom',
+    pub: 'Capcom',
+    jogadores: 1,
+    descricao: 'Evolucao 16-bit de Mega Man com Dash, Wall Kick, capsulas de armadura do Dr. Light, ordem de fraquezas dos Mavericks e o Hadouken secreto.',
+    poderes: [
+      ['X (Armadura Completa)', 'Hadouken Secreto', 'tecnica_secreta', '↓, ↘, → + Y (Tiro)', 'Vida 100% cheia, no chao, apos pegar a capsula do Dr. Light em Armored Armadillo', 'Dispara a lendaria bola de fogo de Street Fighter, eliminando quase qualquer inimigo ou chefe (inclusive Sigma) com um unico acerto.'],
+      ['X (Botas de Chill Penguin)', 'Dash e Dash Jump', 'habilidade', 'A (ou dois toques para frente) + B (Pulo)', 'Apos coletar a capsula de pernas na fase de Chill Penguin', 'Aumenta drasticamente a velocidade horizontal e a distancia dos saltos, essencial para alcancar itens e esquivar de chefes.'],
+      ['X (Bracos / X-Buster Upgrade)', 'Armas Especiais Carregadas', 'magia_item', 'Segurar Y com arma de Maverick equipada e soltar', 'Apos coletar o upgrade de bracos (ou derrota de Zero)', 'Libera versoes avancadas das armas, como invencibilidade temporaria com Chameleon Sting carregado ou escudo giratorio com Rolling Shield.'],
+    ],
+    macetes: [
+      ['Password 100% (Todos os Upgrades e Chefes)', 'Menu Principal -> Tela de Password', 'Controle 1', '2653 3858 7584 (alternativa: 5583 4618 5824)', 'Grade aceita e inicia na fase de Sigma / mapa completo', 'Carrega o jogo com todos os 8 Mavericks derrotados, 8 Heart Tanks, 4 Sub-Tanks e todas as 4 partes da Armadura (pronto para pegar o Hadouken).'],
+    ],
+    detonados: [
+      ['Detonado: Ordem Ideal dos 8 Mavericks e Passo a Passo do Hadouken', 1, '8 Mavericks + Capsula Secreta do Hadouken (Armored Armadillo)', 'medio', '1. Ordem recomendada de chefes e fraquezas:\n   - Chill Penguin (X-Buster + pegue as Botas de Dash) -> ganha Shotgun Ice\n   - Spark Mandrill (fraco a Shotgun Ice) -> ganha Electric Spark\n   - Armored Armadillo (fraco a Electric Spark) -> ganha Rolling Shield\n   - Launch Octopus (fraco a Rolling Shield) -> ganha Homing Torpedo\n   - Boomer Kuwanger (fraco a Homing Torpedo) -> ganha Boomerang Cutter\n   - Sting Chameleon (fraco a Boomerang Cutter) -> ganha Chameleon Sting\n   - Storm Eagle (fraco a Chameleon Sting) -> ganha Storm Tornado (congela a lava de Flame Mammoth!)\n   - Flame Mammoth (fraco a Storm Tornado) -> ganha Fire Wave.\n2. Passo a passo do Hadouken: Apos coletar todos os 8 Heart Tanks, 4 Sub-Tanks (cheios!), 4 partes da Armadura e vencer os 8 Mavericks, entre na fase de Armored Armadillo, chegue ao penhasco elevado logo antes da porta do chefe (com vida cheia), pule no abismo e morra 4 vezes. Na 5ª vez que subir naquela plataforma, a capsula do Dr. Light aparecera concedendo o Hadouken.', 'O sistema de passwords NAO salva o Hadouken. Voce precisa obte-lo e concluir a Fortaleza de Sigma na mesma sessao de jogo.'],
+    ],
+    tutoriais: [
+      ['Tutorial de Wall Kick, Dash Jump e Localizacao das 4 Capsulas de Armadura', 'iniciante', 'Movimentacao e Upgrades', '1. Wall Kick + Dash: Pressionar Dash (A) junto com Pulo (B) enquanto desliza numa parede lanca X muito mais longe horizontalmente.\n2. As 4 Capsulas do Dr. Light:\n   - Pernas (Dash): Fase de Chill Penguin (no caminho principal, impossivel perder).\n   - Capacete (Quebra blocos acima): Fase de Storm Eagle (no alto de uma torre destruivel).\n   - Peitoral (Reduz dano pela metade): Fase de Sting Chameleon (a esquerda da caverna de pedras que caem).\n   - Bracos (Carrega armas especiais): Fase de Flame Mammoth (quebre blocos no teto usando o Capacete — ou receba de Zero na Fortaleza de Sigma).', 'A (Dash) | B (Pulo/Wall Kick) | Y (Tiro/Carregar) | L/R (Trocar Arma)'],
+    ],
+  },
+  {
+    slug: 'zelda-a-link-to-the-past',
+    titulo: 'The Legend of Zelda: A Link to the Past',
+    tipo_jogo: 'ação/aventura',
+    ano: 1991,
+    dev: 'Nintendo EAD',
+    pub: 'Nintendo',
+    jogadores: 1,
+    descricao: 'Obra-prima de acao e aventura dividida entre Light World e Dark World, com 10 calaboucos principais, Medalhoes Magicos e segredos lendarios.',
+    poderes: [
+      ['Link', 'Spin Attack (Ataque Giratorio)', 'habilidade', 'Segurar B ate a espada brilhar -> Soltar B', 'Com qualquer espada equipada', 'Golpe giratorio de 360 graus com o dobro de dano da espadada normal, alcancando inimigos ao redor.'],
+      ['Link', 'Medalhao Ether', 'magia_item', 'Equipar Ether e pressionar Y', 'Possuir barra de magia (requerido para abrir Misery Mire)', 'Invoca relampagos e gelo que congelam inimigos na tela e revela pisos invisiveis em salas escuras.'],
+      ['Link', 'Medalhao Quake', 'magia_item', 'Equipar Quake e pressionar Y', 'Possuir barra de magia (requerido para abrir Turtle Rock)', 'Provoca um terremoto devastador que transforma inimigos comuns em slimes frageis e abre a entrada de Turtle Rock.'],
+      ['Link', 'Medalhao Bombos', 'magia_item', 'Equipar Bombos e pressionar Y', 'Possuir barra de magia', 'Cria uma serie de explosoes flamejantes que incendeiam toda a tela, excelente contra inimigos de gelo no Ice Palace.'],
+    ],
+    macetes: [
+      ['Acesso a Chris Houlihan Room (Sala Secreta)', 'Santuario (Sanctuary) -> Corrida ate a entrada secreta do Castelo', 'Controle 1', 'Equipar Pegasus Boots no Santuario e correr sem parar ate o buraco do jardim do castelo alinhado nos 2 pixels inferiores da transicao', 'Link cai em uma sala azul com 45 Rupees Azuis e placa secreta', 'Ativa a sala de contingencia secreta dedicada ao vencedor do concurso da Nintendo Power, rendendo 225 Rupees.'],
+    ],
+    detonados: [
+      [
+        'Capitulo 1: Castelo de Hyrule, Resgate de Zelda e o Eastern Palace',
+        1,
+        'Light World: Casa do Link -> Castelo de Hyrule -> Santuario -> Kakariko -> Eastern Palace',
+        'facil',
+        '1. Noite de Tempestade e Castelo de Hyrule: Siga seu tio pela passagem secreta no jardim do castelo (corte o arbusto a leste!), receba a Espada e o Escudo, desca ate a masmorra para resgatar a Princesa Zelda e escolte-a pela passagem secreta atras do trono ate o Santuario.\n2. Vila Kakariko: Pegue a Garrafa (Bottle) com o vendedor na praca, a Rede de Insetos (Bug-Catching Net — vital contra Agahnim depois!) com o menino doente e converse com Sahasrahla perto do Eastern Palace.\n3. Eastern Palace (1º Pingente — Coragem): Desvie das bolas de ferro gigantes, encontre a Big Key no andar superior para pegar o ARCO (Bow) no bau grande e enfrente os 6 Armos Knights usando flechas (3 flechas por estatua; o ultimo cavaleiro fica vermelho e pula rapido!).',
+        'Apos derrotar o Eastern Palace, volte a falar com Sahasrahla para receber as PEGASUS BOOTS (Botas de Corrida — segure A para correr e derrubar itens de arvores e livros de estantes)!',
+      ],
+      [
+        'Capitulo 2: Desert Palace, Tower of Hera, Master Sword e Agahnim',
+        2,
+        'Light World: Biblioteca -> Desert Palace -> Death Mountain -> Tower of Hera -> Lost Woods -> Castelo',
+        'medio',
+        '1. Book of Mudora e Desert Palace (2º Pingente — Poder): Corra com as Pegasus Boots contra a estante na biblioteca ao sul de Kakariko para derrubar o Book of Mudora! Use o livro na entrada do deserto, pegue a POWER GLOVE (levanta pedras claras!) dentro do templo e derrote os 3 vermes de areia Lanmolas.\n2. Death Mountain e o Espelho Magico: Suba a caverna da montanha usando a Lanterna, guie o velho perdido ate a casa dele para receber o ESPELHO MAGICO (Magic Mirror) e use o portal no topo para cruzar ate a Tower of Hera.\n3. Tower of Hera (3º Pingente — Sabedoria): Resolva o puzzle dos pisos de cristal azul/vermelho, caia pelo buraco exato para pegar a MOON PEARL (impede Link de virar coelho indefeso no Dark World!) e derrote Moldorm acertando apenas a ponta da cauda!\n4. Master Sword e Agahnim: Entre em Lost Woods, puxe a lendaria MASTER SWORD do pedestal e invada o topo do Castelo de Hyrule! Contra o mago Agahnim, rebata suas bolas de energia amarelas usando a Espada ou a Rede de Insetos (desvie do raio azul e das esferas que se dividem!).',
+        'NAO pule a Moon Pearl na Tower of Hera! Sem ela, voce nao podera usar espada nem itens ao ser transportado para o Dark World!',
+      ],
+      [
+        'Capitulo 3: Dark World (Parte 1) — Os 4 Primeiros Cristais das Donzelas',
+        3,
+        'Dark World: Palace of Darkness -> Swamp Palace -> Skull Woods -> Thieves\' Town',
+        'medio',
+        '1. Palace of Darkness (1º Cristal): Pague o macaco Kiki para abrir o portao do templo, encontre o MARTELO MAGICO (Magic Hammer — abaixa tocos e quebra capacetes!) e derrote Helmasaur King quebrando a mascara com bombas ou martelo e acertando a joia verde na testa.\n2. Swamp Palace (2º Cristal): Use o Espelho Magico no templo da agua do Light World para puxar a alavanca da represa e alagar o templo do Dark World! Conquiste o HOOKSHOT (Gancho) e derrote Arrghus puxando suas bolhas protetoras uma por uma com o Hookshot!\n3. Skull Woods (3º Cristal): O labirinto tem varias entradas pela floresta! Pegue o FIRE ROD (Cajado de Fogo), queime a boca da caveira gigante para entrar na parte final e derrote Mothula esquivando dos espinhos moveis com Fire Rod!\n4. Thieves\' Town (4º Cristal): Pegue a TITAN\'S MITT (levanta pedras pretas pesadas!), resgate a garota na cela (nao deixe de explodir o teto rachado do andar superior para a luz revelar a verdadeira forma dela!) e derrote Blind the Thief!',
+        'Apos pegar a Titan\'s Mitt em Thieves\' Town, leve o sapo ferreiro perdido de volta a loja dos anoes no Light World para TEMPERAR sua Master Sword (dobra o dano da espada)!',
+      ],
+      [
+        'Capitulo 4: Dark World (Parte 2) — Ice Palace, Medalhoes Ether & Quake e Turtle Rock',
+        4,
+        'Dark World: Ice Palace -> Misery Mire (Ether) -> Turtle Rock (Quake)',
+        'dificil',
+        '1. Ice Palace (5º Cristal): Nade ate a ilha no lago do Dark World (usando os Flippers de Zora!). Use o Fire Rod e o Medalhao Bombos para derreter inimigos de gelo, pegue a BLUE MAIL (reduz dano pela metade!) e empurre o bloco pelo buraco do andar superior para abrir a porta do chefe Kholdstare (derreta o bloco de gelo com Fire Rod!).\n2. Misery Mire (6º Cristal — Requer Medalhao Ether!): Pegue o MEDALHAO ETHER no topo de Death Mountain no Light World (lendo o obelisco a oeste da Tower of Hera com o Book of Mudora). Use Ether na placa do pantano do Dark World, pegue o Cane of Somaria (cria blocos!) e derrote Vitreous!\n3. Turtle Rock (7º Cristal — Requer Medalhao Quake!): Jogue um item no circulo de pedras no Lake of Ill Omen (nordeste do Dark World) para ganhar o MEDALHAO QUAKE. Use Quake na rocha da tartaruga em Death Mountain (Dark World), crie trilhos com o Cane of Somaria, pegue o Mirror Shield (reflete lasers!) e derrote Trinexx (use Ice Rod na cabeca de fogo e Fire Rod na cabeca de gelo!).',
+        'Compre a SUPER BOMBA na loja de bombas do Dark World (apos o 5º e 6º cristais) e exploda a parede rachada na Piramide de Poder: jogue sua Espada e Arco na fonte da Fada para ganhar a GOLDEN SWORD e as FLECHAS DE PRATA!',
+      ],
+      [
+        'Capitulo 5: Torre de Ganon, Flechas de Prata e o Confronto Final contra Ganon',
+        5,
+        'Ganon\'s Tower -> Agahnim II -> Piramide de Poder -> Ganon (Triforce)',
+        'dificil',
+        '1. Torre de Ganon (A Masmorra Final): Com os 7 Cristais, quebre a barreira da torre no topo de Death Mountain (Dark World). Dentro da torre voce reenfrenta os 3 primeiros chefes (Armos Knights, Lanmolas e Moldorm), resolve puzzles com o Cane of Somaria/Hookshot e conquista a definitiva RED MAIL (reduz todo dano a 1/4!).\n2. Agahnim II: No topo da torre, Agahnim cria 2 clones escuros — identifique o verdadeiro (mais solido/brilhante) e rebata as bolas de energia dele ate derrota-lo e perseguir o morcego de Ganon ate a Piramide!\n3. Batalha Final — Ganon: Equipe a Golden Sword (ou Tempered Sword), a Lanterna/Fire Rod e as FLECHAS DE PRATA (Silver Arrows)!\n   • Fases 1 e 2: desvie do tridente giratorio e dos morcegos de fogo atacando com Spin Attack.\n   • Fase Final (Escuridao!): Ganon apaga as tochas e fica INVISIVEL! Acenda as 2 tochas laterais com o Fire Rod ou Lanterna -> acerte Ganon com a espada ate ele ficar AZUL e atordoado -> dispare imediatamente uma FLECHA DE PRATA (4 acertos de Prata destroem Ganon e libertam a Triforce)!',
+        'Leve sempre 4 Garrafas (Bottles) cheias de Fadas (Fairies) ou Pocoes Azuis antes de subir na Torre de Ganon — voce nunca morrera de surpresa no duelo final!',
+      ],
+    ],
+    tutoriais: [
+      ['Tutorial do Espelho Magico e Exploracao entre Light World e Dark World', 'iniciante', 'Mecanicas de Exploracao', 'O Espelho Magico (Magic Mirror), obtido com o velho perdido em Death Mountain, e a ferramenta mais poderosa de exploracao do jogo. Usar o Espelho no Dark World transporta Link para a coordenada exata correspondente no Light World, deixando um portal brilhante para retornar.\nDica essencial: Muitos Pieces of Heart, o Medalhao Bombos e entradas de calaboucos no Light World estao em penhascos inalcancaveis — chegue ate o mesmo ponto geografico no Dark World e use o Espelho para aparecer exatamente em cima do penhasco no Light World!', 'Y (Usar Espelho Magico / Item) | B (Espada) | A (Correr com Botas / Levantar)'],
+    ],
+  },
+  {
+    slug: 'super-metroid',
+    titulo: 'Super Metroid',
+    tipo_jogo: 'ação/aventura',
+    ano: 1994,
+    dev: 'Nintendo R&D1 / Intelligent Systems',
+    pub: 'Nintendo',
+    jogadores: 1,
+    descricao: 'Referencia de exploracao nao linear em Zebes, repleto de tecnicas secretas como Crystal Flash, Shinespark, Wall Jump e combos de feixes.',
+    poderes: [
+      ['Samus Aran', 'Crystal Flash (Cura Secreta)', 'tecnica_secreta', 'Em Morph Ball, soltar Power Bomb e segurar ↓ + L + R + Tiro', 'Vida < 50 HP, Reserve Tanks vazios e >= 10 Missiles, 10 Super Missiles e 11 Power Bombs', 'Consome municao para envolver Samus em um cristal luminoso e restaurar completamente todos os Energy Tanks.'],
+      ['Samus Aran', 'Shinespark (Propulsao Armazenada)', 'tecnica_secreta', 'Correr ate ativar Speed Booster -> ↓ para carregar -> Pulo (A) + direcao desejada', 'Apos obter Speed Booster', 'Dispara Samus como um torpedo na vertical, horizontal ou diagonal, atravessando blocos frageis e alcancando itens secretos.'],
+      ['Samus Aran', 'Charge Beam Combos (Ice / Wave / Spazer / Plasma)', 'combo_tecnica', 'Equipar Charge Beam + 1 feixe especifico -> Selecionar Power Bomb -> Carregar e segurar Tiro', 'Minimo de 1 Power Bomb no inventario e apenas o feixe desejado + Charge ativos', 'Ativa ataques ocultos devastadores: escudo de cristais de gelo (Ice), esfera expansiva (Wave), pilares multiplos (Spazer) ou feixe de plasma perfurante (Plasma).'],
+    ],
+    macetes: [
+      ['Tela de Desativacao Seletiva de Feixes e Trajes', 'Sub-tela de Equipamentos (Start -> Samus)', 'Controle 1', 'Navegar ate os Beams/Suits e apertar A para ligar/desligar individualmente', 'Icone do equipamento fica aceso ou apagado', 'Essencial para isolar combinacoes especificas de Charge Beam Combos (como desligar Plasma/Spazer para usar o Ice Shield).'],
+    ],
+    detonados: [
+      ['Detonado da Exploracao em Zebes: Crateria ate Tourian', 1, 'Crateria, Brinstar, Norfair, Wrecked Ship, Maridia e Tourian', 'dificil', '1. Crateria e Brinstar: Recupere Morph Ball, Bombs, Charge Beam e Super Missiles (derrotando Spore Spawn).\n2. Norfair Superior: Obtenha High-Jump Boots, Varia Suit (derrotando Kraid em Brinstar antes de entrar nas salas quentes) e Speed Booster.\n3. Wrecked Ship: Derrote Phantoon para reativar a energia da nave e pegar o Gravity Suit (essencial para mover-se livremente na agua).\n4. Maridia: Use Power Bomb no tubo de vidro para acessar Maridia, derrote Draygon e colete o Space Jump.\n5. Norfair Inferior: Derrote Ridley com Super Missiles e Plasma/Charge Beam para abrir a estatua dos 4 chefes e entrar em Tourian contra Mother Brain.', 'Salve os animais (Etecoons e Dachoras) durante a fuga final de Zebes para desbloquear o detalhe especial na cena final de explosao do planeta.'],
+    ],
+    tutoriais: [
+      ['Tutorial de Wall Jump, Mockball e Gerenciamento de Reserve Tanks', 'avancado', 'Tecnicas Avancadas de Exploracao', '1. Wall Jump (Salto na Parede): Faca um salto giratorio (Spin Jump) em direcao a parede; no momento exato em que Samus tocar a parede, pressione a direcao OPOSTA no D-Pad (ela fara pose de apoio) e aperte Pulo (A). Repetindo o ritmo, voce escala pocos inteiros sem precisar do Space Jump!\n2. Mockball: Ao cair de um pulo correndo para frente, aperte ↓ duas vezes no instante exato em que tocar o chao mantendo o direcional para frente — Samus vira Morph Ball conservando a velocidade de corrida, permitindo passar por portoes que fecham rapido (como o dos Super Missiles precoces).\n3. Reserve Tanks: Configure no menu para "AUTO" se quiser cura automatica ao chegar a 0 HP, ou "MANUAL" se desejar preparar o Crystal Flash.', 'Spin Jump -> Direcao Oposta + A (Wall Jump) | Correr + Pulo + ↓, ↓ ao pousar (Mockball)'],
+    ],
+  },
+  {
+    slug: 'chrono-trigger',
+    titulo: 'Chrono Trigger',
+    tipo_jogo: 'RPG',
+    ano: 1995,
+    dev: 'Square',
+    pub: 'Square',
+    jogadores: 1,
+    descricao: 'RPG de viagem no tempo atraves de 7 eras com sistema ATB sem transicao de tela, Dual/Triple Techs, New Game+ e 12 finais no SNES.',
+    poderes: [
+      ['Crono + Marle', 'Aura Whirl (Dual Tech)', 'combo_tecnica', 'Menu Tech -> Dual Tech com Crono (Cyclone) e Marle (Aura) prontos', 'Ambos com barra ATB cheia e MP suficiente', 'Combina o giro de Crono com a magia de cura de Marle para restaurar HP de todo o grupo simultaneamente.'],
+      ['Crono + Lucca', 'Fire Whirl (Dual Tech)', 'combo_tecnica', 'Menu Tech -> Dual Tech com Crono (Cyclone) e Lucca (Flame Toss)', 'Ambos com barra ATB cheia', 'Cria um redemoinho de chamas em area com alto dano elemental de Fogo contra grupos de inimigos.'],
+      ['Crono + Frog', 'X-Strike (Dual Tech)', 'combo_tecnica', 'Menu Tech -> Dual Tech com Crono (Cyclone) e Frog (Slurp Slash)', 'Ambos com barra ATB cheia', 'Ataque fisico duplo em X de altissimo dano contra chefes individuais.'],
+      ['Crono + Marle + Lucca', 'Delta Force (Triple Tech)', 'combo_tecnica', 'Menu Tech -> Triple Tech (Lightning 2 + Ice 2 + Fire 2)', 'Os 3 personagens ativos com ATB cheia', 'Uniao dos tres elementos (Raio, Gelo e Fogo) causando dano massivo em todos os inimigos da batalha.'],
+    ],
+    macetes: [
+      ['Codigo L-A-R-A (Salvar as Pernas da Mae de Lucca)', 'Evento de Flashback em 990 A.D. (Casa de Lucca)', 'Controle 1', 'Examinar o painel da maquina e pressionar L, A, R, A', 'A maquina para imediatamente antes do acidente', 'Muda o passado de Lucca na historia e desbloqueia uma cena emocionante e dialogo exclusivo.'],
+      ['Desbloquear New Game+ (12 Finais)', 'Tela de Titulo apos finalizar o jogo e salvar Clear Data', 'Controle 1', 'Selecionar "New Game+" no menu de arquivos', 'Nova jornada inicia mantendo niveis, techs e equipamentos', 'Permite enfrentar Lavos em qualquer ponto da linha do tempo (pelo telepod ou balde) para destravar todos os 12 finais do SNES.'],
+    ],
+    detonados: [
+      [
+        'Capitulo 1: 1000 A.D. & 600 A.D. — A Feira do Milenio, Rainha Leene e o Julgamento',
+        1,
+        '1000 A.D. (Leene Square) -> 600 A.D. (Catedral) -> Prisao de Guardia',
+        'facil',
+        '1. Comportamento na Feira (Julgamento!): Tudo o que voce faz na Feira do Milenio sera julgado depois! NAO coma o almoco do velho na mesa, devolva o gato da garotinha, NAO tente vender o pingente da Marle, fale primeiro com Marle (antes de pegar o pingente) e espere pacientemente enquanto ela compra doces!\n2. Viagem a 600 A.D. e a Catedral: Apos o acidente no Telepod de Lucca, encontre Frog na Catedral, descubra o disfarce das freiras monstros e derrote Yakra usando o Dual Tech X-Strike (Crono + Frog) para salvar a Rainha Leene!\n3. O Julgamento e a Fuga da Prisao: Se voce agiu corretamente na feira, sera considerado inocente (e ainda ganha Ethers gratis na cela!). Mesmo assim, fuja da prisao, derrote o Dragon Tank (destrua primeiro a CABECA que cura o tanque!) e escape pelo portal na floresta rumo ao futuro!',
+        'Na Feira do Milenio, aproveite para ganhar o boneco clone de Crono na tenda de Bekkler (ou volte depois) e treinar com o robo Gato para ganhar Silver Points!',
+      ],
+      [
+        'Capitulo 2: 2300 A.D. & Fim dos Tempos — Robo, o Dia de Lavos e Spekkio',
+        2,
+        '2300 A.D. (Arris Dome / Proto Dome / Factory) -> End of Time',
+        'facil',
+        '1. O Futuro Devastado: Atravesse Lab 16 e entre em Arris Dome. Derrote o Guardian (destrua os 2 Bits laterais primeiro para evitar contra-ataques!) e descubra nos arquivos de computador o catastrofico "Dia de Lavos" (1999 A.D.).\n2. Recrutando Robo e a Fabrica: Corra de moto na Highway 32 vencendo Johnny, conserte Robo em Proto Dome e invada a Fabrica (senha do terminal: X-A-B-Y!). Derrote a serie R-66Y usando ataques eletricos/fogo.\n3. End of Time (Fim dos Tempos): Ao cruzar o portal com 4 personagens, voce chega ao Fim dos Tempos! Entre na sala ao fundo e dê 3 VOLTAS COMPLETAS NO SENTIDO HORARIO rente as paredes para o Mestre da Guerra SPEKKIO despertar as magias de Crono (Raio), Marle (Agua/Gelo) e Lucca (Fogo)!',
+        'Sempre volte a sala de Spekkio quando recrutar novos aliados (Frog) ou atingir novos patamares de nivel para vence-lo em duelos amistosos e ganhar Tabs (Capsulas permanentes de atributo)!',
+      ],
+      [
+        'Capitulo 3: 65.000.000 B.C. & 600 A.D. — Ayla, a Espada Masamune e o Castelo de Magus',
+        3,
+        '600 A.D. -> 65.000.000 B.C. (Ioka) -> Denadoro Mts. -> Castelo de Magus',
+        'medio',
+        '1. Guerra na Ponte Zenan e Masamune: Ajude os cavaleiros em 600 A.D. (contra Zombor use Fogo na parte superior e Raio na inferior!), escale Denadoro Mountains para pegar a lamina quebrada da Masamune (derrote Masa & Mune — use Slash de Crono quando carregarem Tornado Energy!).\n2. Pre-Historia (65.000.000 B.C.): Recrute a fortissima AYLA em Ioka, recupere a Gate Key no Reptite Lair (use Raio no chefe Nizbel para baixar a defesa dele!) e consiga a Dreamstone vermelha para Melchior forjar a verdadeira Masamune!\n3. Castelo de Magus: Leve Frog no time para partir a montanha e invadir o Castelo de Magus! Derrote Ozzie, Slash e Flea.\n4. Chefe Magus: Mantenha Frog atacando com a Masamune (derruba a defesa magica de Magus!) e observe a barreira elemental dele — ataque APENAS com o elemento que ele anunciar ("Barrier Change"), usando curas em grupo sempre que ele anunciar "Magus risks casting a spell..."!',
+        'Nas lojas de troca de Ioka (65M B.C.), troque Petals, Fangs, Horns e Feathers por armas e armaduras muito superiores as de 600 A.D.!',
+      ],
+      [
+        'Capitulo 4: 12.000 B.C. — O Reino Flutuante de Zeal, a Epoch e o Ocean Palace',
+        4,
+        '65M B.C. (Tyrano Lair) -> 12.000 B.C. (Zeal) -> Mt. Woe -> Ocean Palace',
+        'dificil',
+        '1. Queda de Azala e Chegada a Zeal: Apos derrotar Black Tyrano em 65M B.C. (use Raio para baixar a defesa quando abrir a boca!), o portal leva ao magico Reino Flutuante de Zeal (12.000 B.C.).\n2. As Asas do Tempo (Epoch): Apos ser banido de Zeal, pegue a nave temporal EPOCH em 2300 A.D. para viajar livremente entre todas as eras sem precisar dos portais!\n3. Mt. Woe e Ocean Palace: Liberte Melchior derrotando Giga Gaia em Mt. Woe (elimine primeiro os 2 bracos antes de atacar a cabeca!) e desca ao fundo do oceano no Ocean Palace.\n4. Climax em Zeal (Golem Twins & Lavos): Contra os Golem Twins, equipe vestes de Fogo/Agua ou use elementos de Fogo/Raio para travar o padrao deles! Apos o sacrificio heroico no Ocean Palace, voce enfrenta um dilema no North Cape: RECUSE lutar contra Magus para RECRUTA-LO ao seu grupo (com as magias de Sombra mais fortes do jogo!)!',
+        'Recrutar Magus no North Cape (escolhendo "No" ao desafio dele) completa o elenco de 7 herois; vencer ele apenas devolve a forma humana a Frog no final!',
+      ],
+      [
+        'Capitulo 5: Death Peak (Reviver Crono) e Todas as Sidequests das Armas Definitivas',
+        5,
+        '2300 A.D. (Death Peak) -> 6 Sidequests Finais (Rainbow, Sun Stone, Geno Dome, Sunken Desert)',
+        'medio',
+        '1. Revivendo Crono (Death Peak): Fale com o Guru Gaspar no Fim dos Tempos para receber o Time Egg (Chrono Trigger), pegue o boneco clone de Crono em 1000 A.D. e escale a montanha congelada Death Peak (2300 A.D.) escondendo-se atras das arvores durante as rajadas de vento e empurrando o Poyozo Doll para subir!\n2. As 6 Sidequests Obrigatorias Antes do Final:\n   • Rainbow Shell (600 A.D. -> 1000 A.D.): derrote Rust Tyrano -> prova da inocencia do Rei -> forje a espada suprema RAINBOW (70% critico!) e 3 Prism Helms (ou Prism Dress)!\n   • Sun Stone (2300 A.D. -> 65M B.C. -> 1000 A.D.): derrote Son of Sun (acerte apenas a chama que nao contra-ataca!) -> deixe a pedra carregar 65 milhoes de anos -> forje a arma suprema de Lucca (Wondershot) e o acessorio Sun Shades!\n   • Geno Dome (2300 A.D.): historia de Robo -> arma Crisis Arm e Terra Arm!\n   • Sunken Desert (600 A.D.): derrote Retinite com Agua/Gelo -> salva a floresta de Fiona (evento L-A-R-A da mae de Lucca!)!\n   • Northern Ruins (600 A.D. -> 1000 A.D.): conserte as ruinas -> melhora a Masamune de Frog ao maximo!\n   • Ozzie\'s Fort (600 A.D.): armas e armaduras finais de Magus!',
+        'IMPORTANTE nos baus pretos misteriosos: em 600 A.D., examine os baus mas diga "NAO" para retirar o item -> va para 1000 A.D. e pegue a versao EVOLUIDA (armaduras Plate que absorvem 100% de dano elemental!), depois volte a 600 A.D. para pegar o original tambem!',
+      ],
+      [
+        'Capitulo 6: Black Omen, Batalha Final contra Lavos e Guia dos 12 Finais (New Game+)',
+        6,
+        'Black Omen (1000 -> 600 -> 12.000 B.C.) -> Lavos (3 Fases) -> 12 Finais',
+        'dificil',
+        '1. Truque da Black Omen (3x Mais Itens Raros!): Voce pode invadir a Black Omen em 1000 A.D., depois em 600 A.D. e por ultimo em 12.000 B.C. — nessa ordem, ela NAO desaparece nas eras anteriores, permitindo usar Charm (Ayla) 3 vezes em Queen Zeal para roubar 3 Prism Helms e 3 Prism Dresses!\n2. Batalha Final — Lavos (3 Formas):\n   • Casco Externo: imita os padroes dos chefes do jogo — use Haste Helms / Prism Helms + Luminaire, Flare e Falcon Hit.\n   • Nucleo Interno: destrua primeiro os dois bracos antes do corpo principal.\n   • Lavos Core (Forma Verdadeira!): ATENCAO — o verdadeiro nucleo NAO e o monstro do meio, mas sim o POD DIREITO! Destrua o Pod Esquerdo (que corta defesas), foque ataques massivos no Pod Direito quando ele baixar a guarda (Luminaire / Dark Matter / Triple Techs) e cure imediatamente apos Grand Stone!\n3. Os 12 Finais no New Game+: Enfrentar Lavos pelo Telepod direito na Feira (inicio), antes de pegar a Masamune, apos derrotar Magus, no Ocean Palace ou apos Death Peak destrava finais unicos — incluindo a hilária Sala dos Desenvolvedores (Developer\'s Ending)!',
+        'Equipe o acessorio Gold Stud (corta custo de MP em 75%!) em Crono/Lucca/Magus e Prism Helms/Ribbons contra caos e status na luta final contra Lavos!',
+      ],
+    ],
+    tutoriais: [
+      ['Tutorial do Sistema ATB, Magias com Spekkio e Sinergia de Grupo', 'iniciante', 'Sistema de Batalha', 'No sistema Active Time Battle (ATB), voce pode alternar nas opcoes entre "Active" (inimigos agem enquanto voce navega nos menus) ou "Wait" (o tempo pausa ao escolher Techs e Itens — recomendado para iniciantes!).\nAssim que chegar ao Fim dos Tempos (End of Time), de 3 voltas completas no sentido horario rente as paredes da sala de Spekkio para despertar a magia do grupo: Crono (Raio), Marle (Agua/Gelo), Lucca (Fogo), Frog (Agua), Magus (Sombra). Robo e Ayla nao usam magia pura, mas participam de Dual e Triple Techs devastadoras!', 'Menu Opcoes -> Battle Mode: WAIT | 3 voltas horarias na sala de Spekkio'],
+    ],
+  },
+  {
+    slug: 'tmnt-iv-turtles-in-time',
+    titulo: 'Teenage Mutant Ninja Turtles IV: Turtles in Time',
+    tipo_jogo: "beat 'em up",
+    ano: 1992,
+    dev: 'Konami',
+    pub: 'Konami',
+    jogadores: 2,
+    descricao: 'Beat em up cooperativo das Tartarugas Ninja viajando no tempo, famoso por arremessar inimigos contra a tela e pelo codigo Konami.',
+    poderes: [
+      ['Todas as Tartarugas', 'Arremesso Contra a Tela (Mode 7 Throw)', 'habilidade', 'Aproximar-se de um Foot Soldier para agarrar -> ↑ ou ↓ + Y', 'Exclusivo da versao SNES', 'Arremessa o inimigo diretamente na direcao da camera/tela; essencial para derrotar o Shredder no Technodrome.'],
+      ['Todas as Tartarugas', 'Ataque Especial Giratorio', 'golpe_especial', 'Y + B simultaneamente', 'Custa pequena parcela de vida se acertar', 'Ataque defensivo giratorio em area que limpa inimigos cercando a Tartaruga com frames de invencibilidade.'],
+      ['Todas as Tartarugas', 'Backflip (Salto Mortal para Tras)', 'habilidade', '↓ + B', 'A qualquer momento no chao', 'Esquiva acrobatica para tras util para escapar de projeteis e ataques em area de chefes.'],
+    ],
+    macetes: [
+      ['10 Vidas Extras (Konami Code)', 'Tela de Titulo -> Destacar "Options"', 'Controle 2', '↑, ↑, ↓, ↓, ←, →, ←, →, B, A (no Controle 2) e depois Start no Controle 1', 'Opcao de vidas no menu aumenta ate 10', 'Libera configurar ate 10 vidas iniciais antes de comecar a campanha.'],
+      ['Remix Secreto da Musica STAFF', 'Menu Options -> Sound Test', 'Controle 1', 'Selecionar a musica "STAFF", tocar com B e apertar Y repetidamente', 'A musica muda para um arranjo remixado', 'Easter egg sonoro escondido no Sound Test pela equipe da Konami.'],
+    ],
+    detonados: [
+      ['Detonado de Chefes Principais e Batalha contra Super Shredder', 1, 'Big Apple 3 A.M. ate Technodrome (Super Shredder)', 'medio', '1. Baxter Stockman (Fase 1): Mantenha-se em movimento na diagonal para escapar da mira e puna com ataque aereo quando ele descer.\n2. Shredder no Technodrome (Fase 4): Ele fica protegido no fundo da tela; agarre os Foot Soldiers que surgem e arremesse-os contra a camera (↑ ou ↓ + Y) para atingir o vidro do veiculo de Shredder!\n3. Tokka e Rahzar: Evite ficar na linha horizontal durante o golpe de impacto no chao; contra-ataque logo apos a animacao deles.\n4. Slash (Era Pre-Historica): Ele defende ataques frontais; use ataques pelas costas ou Dash Attacks apos ele errar o avanco.\n5. Super Shredder (Chefe Final): Desvie lateralmente dos raios de fogo, gelo e regressao; aproveite o intervalo entre magias para combos curtos.', 'Economize Pizzas inteiras no cenario quando estiver com a vida quase cheia: deixe-as na tela e volte para pega-las apenas apos limpar a onda de inimigos.'],
+    ],
+    tutoriais: [
+      ['Tutorial de Escolha das 4 Tartarugas e Controle de Multidoes no Eixo Y', 'iniciante', 'Personagens e Posicionamento', 'Escolha a Tartaruga conforme seu estilo:\n- Leonardo: Totalmente equilibrado (otimo para iniciantes).\n- Donatello: Mais lento, mas possui o maior alcance com o bastao Bo, mantendo inimigos afastados.\n- Raphael: Muito veloz e agressivo em curta distancia.\n- Michelangelo: Rapido e com ataques giratorios eficazes.\nRegra de Ouro em Beat \'em Ups: Nunca fique parado na mesma linha horizontal (eixo Y) de varios inimigos. Mova-se levemente para cima ou para baixo e ataque assim que eles entrarem no seu alcance para evitar ser cercado.', 'Y (Ataque) | B (Pulo) | Y + B (Especial) | ←← ou →→ + Y (Dash Attack)'],
+    ],
+  },
+  {
+    slug: 'international-superstar-soccer-deluxe',
+    titulo: 'International Superstar Soccer Deluxe',
+    tipo_jogo: 'esporte',
+    ano: 1995,
+    dev: 'Konami Computer Entertainment Osaka',
+    pub: 'Konami',
+    jogadores: 2,
+    descricao: 'Classico do futebol 16-bit no SNES com Modo Scenario, taticas profundas e o celebre macete do Arbitro Cachorro.',
+    poderes: [
+      ['Jogador com a Bola', 'Tabela Rapida (One-Two Pass)', 'habilidade', 'Pressionar X para tocar e correr -> receber de volta com B ou Y', 'Durante a construcao de jogada ofensiva', 'O jogador toca a bola e dispara em velocidade nas costas da zaga adversaria para receber em profundidade.'],
+      ['Jogador com a Bola', 'Chute com Efeito / Encoberto', 'habilidade', 'Segurar direcao no D-Pad ao chutar (Y) ou tocar levemente para cavadinha', 'Na entrada da area ou em cobrancas de falta', 'Aplica curva acentuada na bola para fugir do goleiro em faltas e chutes colocados.'],
+    ],
+    macetes: [
+      ['Arbitro Cachorro (Konami Code)', 'Tela de Titulo Principal', 'Controle 2', '↑, ↑, ↓, ↓, ←, →, ←, →, B, A (no Controle 2)', 'Latido de cachorro confirma o codigo', 'Substitui o juiz humano das partidas por um cachorro que corre pelo campo e aplica cartoes normalmente.'],
+      ['Desbloquear Time All-Star', 'Tela de Titulo Principal', 'Controle 1', 'R, ↑, ↓, L, X, B, ←, A, →, Y', 'Latido de cachorro confirma o desbloqueio', 'Libera a selecao All-Star com os melhores jogadores do jogo para disputar amistosos e torneios.'],
+    ],
+    detonados: [
+      ['Detonado do Modo Scenario e Estrategia da Copa Internacional', 1, 'Modo Scenario (12 Desafios) e International Cup', 'medio', '1. Modo Scenario: Cada cenario coloca voce em desvantagem nos minutos finais de jogos historicos. Aumente a mentalidade ofensiva (formacao 3-4-3 ou 4-3-3) e abuse das tabelas rapidas pelas pontas.\n2. Jogada mortal pelas laterais: Corra com o ponta ate a linha de fundo, cruze rasteiro ou alto para o atacante central e finalize de primeira (voleio/cabecada).\n3. Na defesa, evite dar carrinhos dentro da grande area; acompanhe o atacante fechando o angulo do chute e use o goleiro manualmente quando necessario.', 'No modo International Cup, observe a seta de condicionamento fisico (carinha/seta verde ou amarela) antes de cada jogo e substitua jogadores com seta roxa para baixo.'],
+    ],
+    tutoriais: [
+      ['Tutorial de Cobrancas de Falta, Escanteios e Formacoes Taticas', 'intermediario', 'Bolas Paradas e Tatica', '1. Cobrancas de Falta: Mire rente a trave oposta ao goleiro, aperte Y controlando a barra de forca (entre 50% e 70% perto da area) e imediatamente segure ↓ + direcao da curva no D-Pad para fazer a bola passar por cima da barreira e cair no angulo.\n2. Escanteios: Use efeito para dentro (fechado na primeira trave) e aperte o botao de cabecada no ponto mais alto do salto do atacante.\n3. Formacao: Contra selecoes fortes (Brasil, Alemanha, Italia), use 4-4-2 com marcacao por zona ou 3-5-2 para dominar o meio-campo.', 'Y (Chute/Lancamento) | B (Passe) | X (Tabela/Corrida) | D-Pad apos chute (Curva)'],
+    ],
+  },
+  {
+    slug: 'mario-paint',
+    titulo: 'Mario Paint',
+    tipo_jogo: null,
+    ano: 1992,
+    dev: 'Nintendo R&D1 / Intelligent Systems',
+    pub: 'Nintendo',
+    jogadores: 1,
+    descricao: 'Software criativo para SNES Mouse com desenho, animacao, compositor musical e o minigame Gnat Attack. Sem genero de jogo tradicional (tipo_jogo = NULL).',
+    poderes: [
+      ['SNES Mouse (Modo Pintura)', 'Rotacao de Carimbos e Voltar Paleta', 'habilidade', 'Botao Direito do Mouse (apos desbloquear nos creditos)', 'Apos ativar codigo na letra N dos creditos', 'Habilita girar carimbos em 90 graus e retroceder cores na paleta usando o botao direito do SNES Mouse.'],
+      ['Gnat Attack (Minigame)', 'Mata-Moscas e Pausa', 'habilidade', 'Botao Esquerdo (Bater) | Botao Direito (Pausar)', 'Dentro do minigame Gnat Attack', 'Controla o mata-moscas para eliminar moscas, vespas e o chefe King Watinga sem acertar bombas prestes a explodir.'],
+    ],
+    macetes: [
+      ['Easter Eggs das Letras "MARIO PAINT"', 'Tela de Titulo', 'SNES Mouse', 'Clicar individualmente em cada letra de MARIO PAINT (M: tamanho do Mario; A: cai na cabeca; R: cria olho e anda; I/O: muda cores e musica; A de Paint: Yoshi)', 'Animacao e som unicos para cada letra', 'Transforma a tela de titulo em um playground interativo cheio de animacoes secretas.'],
+      ['Codigo dos Creditos (Rotacao de Carimbos e Botao Direito)', 'Tela de Titulo -> Clicar na letra "N" de PAINT', 'SNES Mouse', 'Durante os creditos, quando aparecer "PROGRAMMER: NORIAKI TERAMOTO", segurar Botao Direito e clicar na letra "N" com o Botao Esquerdo', 'Som de confirmacao nos creditos', 'Desbloqueia a rotacao de carimbos em 90 graus e funcoes extras do botao direito na sessao atual.'],
+      ['Musica Secreta Totaka\'s Song', 'Tela de Titulo', 'SNES Mouse', 'Aguardar ocioso ate Mario virar de costas e clicar sobre ele', 'Mario assobia/canta a melodia secreta de Kazumi Totaka', 'Ativa a famosa melodia oculta presente em varios jogos classicos da Nintendo.'],
+    ],
+    detonados: [
+      ['Detonado do Minigame Gnat Attack (Niveis 1 a 3 e King Watinga)', 1, 'Gnat Attack (3 Fases + Loop de 15 Icones)', 'medio', '1. Cada nivel possui 100 insetos comuns (moscas, vespas vermelhas e bombas voadoras) seguidos pelo chefe.\n2. Prioridade de alvos: Elimine imediatamente as vespas vermelhas rapidas que miram sua mao e NUNCA acerte as bombas quando estiverem piscando em vermelho.\n3. Chefe King Watinga: Foque seus cliques diretamente no corpo da mosca robotica gigante enquanto desvia dos misseis e moscas menores. Ele muda de cor conforme recebe dano e explode apos cerca de 20 acertos diretos.\n4. Apos vencer o Nivel 3, o jogo reinicia mais rapido e concede um icone permanente no canto superior esquerdo (ate 15 ciclos completos).', 'Use o botao direito do mouse para pausar rapidamente caso a tela fique lotada de vespas e bombas.'],
+    ],
+    tutoriais: [
+      ['Tutorial do Compositor Musical e Ferramenta de Animacao', 'iniciante', 'Criacao de Musica e Animacao', 'No Compositor Musical (icone de clave de sol), voce seleciona ate 15 timbres representados por icones divertidos (cogumelo, cachorro, gato, estrela, Yoshi, barco, etc.) e posiciona notas na pauta musical, ajustando o andamento (tempo) e repeticao (loop).\nNa Ferramenta de Animacao (icone de claquete), desenhe quadros em sequencia (4, 6 ou 9 frames), utilize carimbos personalizados criados no editor de stamps e combine sua animacao com a trilha sonora criada no compositor!', 'SNES Mouse: Botao Esquerdo (Desenhar/Posicionar Nota) | Icone de Borracha/Cachorro (Desfazer)'],
+    ],
+  },
+  {
+    slug: 'super-mario-all-stars',
+    titulo: 'Super Mario All-Stars',
+    tipo_jogo: null,
+    ano: 1993,
+    dev: 'Nintendo EAD',
+    pub: 'Nintendo',
+    jogadores: 2,
+    descricao: 'Coletanea remasterizada com 4 jogos classicos do Mario e sistema de save em cartucho. Registrada como tipo_jogo = NULL por ser uma coletanea multi-titulo sem categoria unica fixa.',
+    poderes: [
+      ['Mario (Super Mario Bros. 3)', 'Voo com Super Leaf / Tanooki e Estatua', 'habilidade', 'Correr com Y ate encher medidor P -> Pressionar B repetidamente | ↓ + B (Estatua com Tanooki)', 'Equipado com Super Leaf ou Tanooki Suit', 'Permite voar por areas secretas e, com a roupa Tanooki, transformar-se em estatua invulneravel a quase todos os inimigos.'],
+      ['Princesa Toadstool (SMB2)', 'Flutuacao Aerea', 'habilidade', 'Segurar B no ar apos o pulo', 'Em Super Mario Bros. 2 dentro da coletanea', 'Permite planar horizontalmente por alguns segundos sobre abismos longos, facilitando fases avancadas.'],
+    ],
+    macetes: [
+      ['Continuar no Mesmo Mundo apos Game Over (SMB1 / Lost Levels)', 'Tela de Titulo apos Game Over', 'Controle 1', 'Segurar A e pressionar Start (ou usar o sistema de Save de fases da coletanea)', 'Jogo recomeca no inicio do mundo onde ocorreu o Game Over', 'Evita perder o progresso ao recomecar a partir do primeiro estagio do ultimo mundo alcancado.'],
+      ['Flautas Mágicas no Mundo 1 (Super Mario Bros. 3)', 'Fases 1-3 e 1-Fortress de SMB3', 'Controle 1', 'Fase 1-3: agachar no bloco branco por 5s para cair atras do cenario ate o final | 1-Fortress: voar com folha acima da parede final', 'Sala oculta com bau da Warp Whistle', 'Coletando as 2 Flautas no Mundo 1 e usando uma dentro da Warp Zone leva diretamente ao Mundo 8 (Dark Land).'],
+    ],
+    detonados: [
+      ['Detonado de Warp Zones e Atalhos nos 4 Jogos da Coletanea', 1, 'SMB1, The Lost Levels, SMB2 e SMB3', 'facil', '1. Super Mario Bros. 1: Na fase 1-2, suba no teto perto do final para acessar a Warp Zone (Mundos 2, 3 e 4); na fase 4-2, ative a videira oculta para a Warp Zone direta aos Mundos 6, 7 e 8.\n2. Super Mario Bros. 3: Pegue a 1ª Flauta Magica agachando no bloco branco da fase 1-3 e correndo atras do cenario ate o final; pegue a 2ª Flauta voando acima do teto no fim da 1-Fortress. Use uma Flauta e, ja dentro da Warp Zone, use a segunda para ir direto ao Mundo 8.\n3. The Lost Levels: Aproveite o sistema de Save da coletanea, pois o jogo salva a cada fase individual (e nao apenas por mundo).', 'Em Super Mario Bros. 3 da coletanea, derrotar os chefes com a roupa de Sapo ou Tanooki gera dialogos especiais dos reis transformados.'],
+    ],
+    tutoriais: [
+      ['Tutorial do Sistema de Save da Coletanea e Diferencas entre os 4 Jogos', 'iniciante', 'Recursos da Coletanea SNES', 'O grande diferencial de Super Mario All-Stars em relacao aos cartuchos originais de NES e a bateria interna com 4 arquivos de Save por jogo:\n- Em SMB1, SMB2 e SMB3, o progresso e salvo ao concluir mundos ou a qualquer momento via menu de Pausa ("Save & Continue" ou "Save & Quit"), retomando do inicio do mundo atual.\n- Em The Lost Levels, o save registra a fase exata!\nDica de Fisica: Em SMB1 e Lost Levels na coletanea, a fisica de quebra de tijolos foi suavemente ajustada, mantendo o impulso ascendente ao quebrar blocos.', 'Start -> Save & Continue / Save & Quit'],
+    ],
+  },
+];

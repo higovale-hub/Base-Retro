@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Livro de Detonado — Arquivo Retrô</title>
+  <link rel="stylesheet" href="book.css" />
+</head>
+<body class="theme-snes">
+  <header class="reader-bar">
+    <div class="reader-bar-left">
+      <a id="backToCatalogLink" href="/" class="reader-btn">← Voltar ao Catálogo</a>
+      <span id="consoleBadge" class="reader-console-badge">ARQUIVO RETRÔ</span>
+      <h1 id="barBookTitle" class="reader-title">Carregando Detonado...</h1>
+    </div>
+
+    <div class="reader-bar-right">
+      <label for="chapterJump" class="sr-only">Ir para capítulo</label>
+      <select id="chapterJump" class="reader-select" aria-label="Ir para capítulo">
+        <option value="0">Capa do Livro</option>
+      </select>
+
+      <div class="reader-nav-group">
+        <button id="btnPrev" type="button" class="reader-btn" title="Página anterior (Seta Esquerda)">◂ Anterior</button>
+        <span id="pageIndicator" class="reader-page-counter">Capa</span>
+        <button id="btnNext" type="button" class="reader-btn reader-btn-primary" title="Próxima página (Seta Direita)">Próxima ▸</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="desk-surface">
+    <div id="loadingBanner" class="reader-status">Abrindo guia ilustrado...</div>
+
+    <div id="bookContainer" class="book-shell hidden" aria-live="polite">
+      <!-- Borda de capa dura e pilhas laterais de folhas -->
+      <div class="book-cover-frame">
+        <div id="stackLeft" class="book-paper-stack stack-left" aria-hidden="true"></div>
+        <div id="stackRight" class="book-paper-stack stack-right" aria-hidden="true"></div>
+
+        <!-- Palco 3D das duas páginas abertas -->
+        <div id="bookStage" class="book-stage">
+          <!-- Folha Esquerda estática -->
+          <section id="leftPageSlot" class="page-slot page-left" aria-label="Página esquerda"></section>
+
+          <!-- Folha Direita estática -->
+          <section id="rightPageSlot" class="page-slot page-right" aria-label="Página direita"></section>
+
+          <!-- Lombada / sombra central do livro aberto -->
+          <div class="book-spine-crease" aria-hidden="true"></div>
+
+          <!-- Folha 3D animada durante a troca de página -->
+          <div id="flipSheet" class="flip-sheet hidden" aria-hidden="true">
+            <div id="flipFront" class="flip-face flip-front"></div>
+            <div id="flipBack" class="flip-face flip-back"></div>
+          </div>
+
+          <!-- Zonas clicáveis dos cantos esquerdo e direito (com dobra de folha ao passar o mouse) -->
+          <button
+            id="cornerPrev"
+            type="button"
+            class="corner-trigger corner-left"
+            aria-label="Voltar para a página anterior"
+            title="Clique aqui para voltar a página"
+          >
+            <span class="corner-hint">◂ Voltar</span>
+          </button>
+
+          <button
+            id="cornerNext"
+            type="button"
+            class="corner-trigger corner-right"
+            aria-label="Avançar para a próxima página"
+            title="Clique aqui para passar para a próxima página"
+          >
+            <span class="corner-hint">Próxima ▸</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p id="bookInstruction" class="desk-hint hidden">
+      Dica: clique no <strong>canto direito</strong> da folha para avançar ou no <strong>canto esquerdo</strong> para voltar (também funciona com as setas ← e → do teclado).
+    </p>
+  </main>
+
+  <script src="book.js"></script>
+</body>
+</html>
