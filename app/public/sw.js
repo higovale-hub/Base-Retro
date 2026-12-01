@@ -3,7 +3,7 @@
 // Cacheia o shell da aplicação, ilustrações e bases JSON para uso no celular.
 // ============================================================================
 
-const CACHE_NAME = 'base-retro-v2';
+const CACHE_NAME = 'base-retro-v3';
 
 const APP_SHELL = [
   '/',

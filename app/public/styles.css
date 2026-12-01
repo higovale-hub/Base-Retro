@@ -1432,7 +1432,7 @@ body {
     font-size: 15px;
   }
 
-  /* Carrossel horizontal fluido para Tipo de Conteúdo */
+  /* Grade simétrica 2 colunas para Tipo de Conteúdo (zero recorte lateral) */
   .content-filter-section {
     padding-top: 10px;
   }
@@ -1442,27 +1442,23 @@ body {
   }
 
   .content-buttons {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
-    gap: 8px;
-    padding: 2px 2px 6px;
-    margin: 0 -2px;
-    scrollbar-width: none;
-  }
-
-  .content-buttons::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
   }
 
   .btn-content {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
+    width: 100%;
     min-height: 42px;
-    padding: 8px 12px;
-    font-size: 0.84rem;
-    white-space: nowrap;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .btn-content:first-child {
+    grid-column: 1 / -1;
+    justify-content: center;
   }
 
   /* Botão da gaveta de filtros avançados no mobile */

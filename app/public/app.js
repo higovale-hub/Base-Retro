@@ -499,11 +499,13 @@ async function openGameModal(slug) {
   renderModalTabBody();
 
   els.gameModal.classList.remove('hidden');
+  document.documentElement.style.overflow = 'hidden';
   document.body.style.overflow = 'hidden';
 }
 
 function closeGameModal() {
   els.gameModal.classList.add('hidden');
+  document.documentElement.style.overflow = '';
   document.body.style.overflow = '';
 }
 

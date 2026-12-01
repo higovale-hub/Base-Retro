@@ -436,7 +436,8 @@ function buildBookPages(game, consoleId) {
           </div>
         </div>
         <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted);">
-          Clique no canto direito da capa ao lado para abrir o livro ▸
+          <span class="cta-desktop">Clique no canto direito da capa ao lado para abrir o livro ▸</span>
+          <span class="cta-mobile">Deslize ou toque em Próxima abaixo para abrir o livro ▸</span>
         </div>
       </div>
     `,
@@ -463,7 +464,10 @@ function buildBookPages(game, consoleId) {
             <span class="cover-pill">${rawContentPages.length + 4} Páginas</span>
             <span class="cover-pill">${esc(game.tipo_jogo || 'Guia')}</span>
           </div>
-          <div class="cover-turn-cta">CLIQUE NO CANTO DIREITO PARA ABRIR ▸</div>
+          <div class="cover-turn-cta">
+            <span class="cta-desktop">CLIQUE NO CANTO DIREITO PARA ABRIR ▸</span>
+            <span class="cta-mobile">DESLIZE OU TOQUE EM PRÓXIMA ▸</span>
+          </div>
         </div>
       </div>
     `,

@@ -724,6 +724,10 @@ body {
   letter-spacing: 0.05em;
 }
 
+.cta-mobile {
+  display: none;
+}
+
 /* Guarda / Ex-Libris (Esquerda da Capa) */
 .ex-libris {
   height: 100%;
@@ -1231,5 +1235,13 @@ body {
 
   .appendix-code {
     font-size: 0.8rem;
+  }
+
+  .cta-desktop {
+    display: none;
+  }
+
+  .cta-mobile {
+    display: inline;
   }
 }
